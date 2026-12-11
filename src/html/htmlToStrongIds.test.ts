@@ -41,4 +41,12 @@ describe("htmlToStrongIds", () => {
   it("collects a Strong's number wrapped by another tag", () => {
     expect(htmlToStrongIds("<e>word<S>312</S></e>")).toEqual(["312"]);
   });
+
+  it("still collects after a non-Strong leave", () => {
+    expect(htmlToStrongIds("<e>x</e><S>1</S>")).toEqual(["1"]);
+  });
+
+  it("ignores self-closed tags inside a Strong's number", () => {
+    expect(htmlToStrongIds("<S>1<pb/>2</S>")).toEqual(["1", "2"]);
+  });
 });
