@@ -11,5 +11,7 @@ export function getBibleModuleId(filePath: string) {
   if (!isBibleModuleFilePath(filePath)) {
     throw new Error(`Invalid path: ${filePath}`);
   }
-  return filePath.split(".SQLite3")[0]?.split("/")?.at(-1)!;
+  const withoutExtension = filePath.split(".SQLite3")[0]!;
+  const segments = withoutExtension.split("/");
+  return segments[segments.length - 1]!;
 }
