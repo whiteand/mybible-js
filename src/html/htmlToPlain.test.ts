@@ -11,6 +11,16 @@ describe("htmlToPlain", () => {
     expect(plain("")).toBe("");
   });
 
+  it("yields nothing for enter/leave tags that map to null", () => {
+    expect(Array.from(htmlToPlain("<e>word</e>"))).toEqual(["word"]);
+    expect(Array.from(htmlToPlain("<J>word</J>"))).toEqual(["word"]);
+    expect(Array.from(htmlToPlain("<small>5</small>"))).toEqual(["5"]);
+  });
+
+  it("breaks a line for enter and leave br tags", () => {
+    expect(plain("a<br>b</br>c")).toBe("a\nb\nc");
+  });
+
   it.each([
     {
       name: "drops Strong's numbers and turns a paragraph break into blank lines",
