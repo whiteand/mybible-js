@@ -2,10 +2,10 @@ import sqlite3, { type Database } from "better-sqlite3";
 import {
   parseBibleModuleInfo,
   type BibleModuleInfo,
-} from "./bibleModuleInfo.ts";
-import { getBibleModuleId, isBibleModuleFilePath } from "./bibleModulePath.ts";
-import type { BibleModule, BookRow, VerseRow } from "./types.ts";
-import { snakeCaseToCamelCase } from "./utils/snakeCaseToCamelCase.ts";
+} from "../bibleModuleInfo.ts";
+import { getBibleModuleId, isBibleModuleFilePath } from "../bibleModulePath.ts";
+import type { BibleModule, BookRow, VerseRow } from "../types.ts";
+import { snakeCaseToCamelCase } from "../utils/snakeCaseToCamelCase.ts";
 
 function readVerses(db: Database): VerseRow[] {
   const statement = db.prepare<[], VerseRow>(

@@ -1,26 +1,27 @@
 <!-- fallow:agent-install v1 authored sha256=770133bbbc5e745c5b852acb327f7190f83f309ce98f302e9c220cb194532117 -->
 # AGENTS.md
 
-`@whiteand/mybible` is a Node library that reads [MyBible](https://mybible.zone) bible modules (`.SQLite3`) and the small HTML dialect used in verse text. It is not an app. Published API is the `src/index.ts` barrel, built to `dist/` as ESM plus declarations.
+`@whiteand/mybible` reads [MyBible](https://mybible.zone) bible modules (`.SQLite3`) and the small HTML dialect used in verse text. It is not an app. Published API is `src/index.ts`, `src/html/index.ts` (`@whiteand/mybible/html`), and `src/node/index.ts` (`@whiteand/mybible/node`), built to `dist/` as ESM plus declarations.
 
 ## Layout
 
-- `src/index.ts` — package entry. Re-export anything consumers should call, and add it to the export check in `src/index.test.ts`.
-- `src/readBibleModule.ts` — opens the database read-only (`fileMustExist: true`) and loads `info`, `books`, and `verses`.
+- `src/index.ts` — package root entry. Re-export lookups, types, and path helpers; add them to the export check in `src/index.test.ts`.
+- `src/html/` — HTML entry (`@whiteand/mybible/html`). Public helpers are `htmlToPlain`, `htmlToStrongIds`, `htmlToStream`, and `streamToHtml` (`src/html/index.ts`); add them to the check in `src/html/index.test.ts`. `tags.ts`, `types.ts`, and `takeElement.ts` stay internal.
+- `src/node/` — Node entry (`@whiteand/mybible/node`). Public helpers via `src/node/index.ts`; add Node-only exports to the check in `src/node/index.test.ts`. `readBibleModule.ts` opens the database read-only (`fileMustExist: true`) and loads `info`, `books`, and `verses`.
 - `src/bibleModulePath.ts` — accepts `*.SQLite3` and rejects `*.commentaries.SQLite3` and `*.dictionary.SQLite3`.
 - `src/bibleModuleInfo.ts` — validates the `info` table with quartet. Not a package entry.
 - `src/bookNumber.ts` — MyBible book numbers taken from `ESV.SQLite3` (Matthew is `470`). Numbers have gaps. Do not renumber or invent missing books.
 - `src/strongLanguage.ts` — `"H"` before Matthew, `"G"` from `BookNumber.Matthew` up.
 - `src/getBookBy*.ts`, `src/getVerse*.ts` — in-memory lookups. Return `null` when nothing matches. `longName` is case-sensitive.
-- `src/html/` — verse HTML. Public helpers are `htmlToPlain`, `htmlToStrongIds`, `htmlToStream`, and `streamToHtml` (`src/html/index.ts`). `tags.ts`, `types.ts`, and `takeElement.ts` stay internal.
 - `src/types.ts`, `src/utils/` — internal. `utils/` is not part of the package API.
 - `sources/` — local `.SQLite3` files. Gitignored. Tests must not read it.
+
 
 SQLite columns are `snake_case`. Map them to `camelCase` in SQL aliases or `snakeCaseToCamelCase`. Schema the reader expects: `info(name, value)`, `books(book_number, short_name, long_name, book_color)`, `verses(book_number, chapter, verse, text)`.
 
 Verse HTML uses the short tags in `DEFINED_TAGS` (`E`, `F`, `S`, `M`, `N`, `PB`, `I`, `T`, `J`, `SMALL`, `BR`, `H`). Unknown tags throw. `htmlToPlain` drops footnote, Strong's, morphology, and note contents. `htmlToStream` and `streamToHtml` are inverses.
 
-`better-sqlite3` is a peer dependency (native addon). `node-html-parser` and `quartet` are direct dependencies.
+`better-sqlite3` is a peer dependency (native addon) required when importing `@whiteand/mybible/node`. `quartet` is a direct dependency. The root entry does not load the native peer.
 
 ## Commands
 
@@ -47,7 +48,7 @@ There is no ESLint or Prettier script. Typecheck and tests are the checks.
 
 Ask before changing any of these:
 
-- Public exports, or the signatures of anything `src/index.ts` re-exports
+- Public exports, or the signatures of anything `src/index.ts`, `src/html/index.ts`, or `src/node/index.ts` re-exports
 - `BookNumber` values or the New Testament cutoff
 - The quartet schema in `bibleModuleInfo.ts` (unknown `info` keys already fail)
 - Accepted file suffixes

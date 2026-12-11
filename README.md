@@ -3,9 +3,13 @@
 
 # @whiteand/mybible
 
-Read [MyBible](https://mybible.zone) `.SQLite3` modules in Node.js: books, verses, module info, and the HTML used in verse text.
+Read [MyBible](https://mybible.zone) `.SQLite3` modules: books, verses, module info, and the HTML used in verse text.
 
-Requires Node and [`better-sqlite3`](https://github.com/WiseLibs/better-sqlite3) (native addon, peer dependency).
+Entry points:
+
+- `@whiteand/mybible` — lookups, types, and path helpers
+- `@whiteand/mybible/html` — verse HTML helpers
+- `@whiteand/mybible/node` — opens module files (needs Node and [`better-sqlite3`](https://github.com/WiseLibs/better-sqlite3))
 
 ## Install
 
@@ -16,7 +20,9 @@ npm install @whiteand/mybible better-sqlite3
 ## Usage
 
 ```ts
-import { readBibleModule, getVerse, htmlToPlain } from "@whiteand/mybible";
+import { getVerse } from "@whiteand/mybible";
+import { htmlToPlain } from "@whiteand/mybible/html";
+import { readBibleModule } from "@whiteand/mybible/node";
 
 const module = readBibleModule("./UBIO.SQLite3");
 
@@ -32,7 +38,7 @@ Book numbers follow the MyBible scheme (Matthew is `470`). `strongLanguageForBoo
 
 ## Verse HTML
 
-Verse `text` is a small HTML subset (emphasis, footnotes, Strong's numbers, and similar). Helpers:
+Verse `text` is a small HTML subset (emphasis, footnotes, Strong's numbers, and similar). Import helpers from `@whiteand/mybible/html`:
 
 | Function                        | Result                        |
 | ------------------------------- | ----------------------------- |

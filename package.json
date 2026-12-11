@@ -6,6 +6,14 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./html": {
+      "import": "./dist/html.js",
+      "types": "./dist/html/index.d.ts"
+    },
+    "./node": {
+      "import": "./dist/node.js",
+      "types": "./dist/node/index.d.ts"
     }
   },
   "repository": {

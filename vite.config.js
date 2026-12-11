@@ -10,7 +10,13 @@ export default defineConfig({
     ssr: true,
     target: "es2024",
     lib: {
-      entry: [resolve(import.meta.dirname, "src/index.ts")],
+      entry: {
+        index: resolve(import.meta.dirname, "src/index.ts"),
+        html: resolve(import.meta.dirname, "src/html/index.ts"),
+        node: resolve(import.meta.dirname, "src/node/index.ts"),
+      },
+
+
       formats: ["es"],
     },
   },
