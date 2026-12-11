@@ -1,8 +1,34 @@
 import Database from "better-sqlite3";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+const sqliteOpen = vi.hoisted(() => ({
+  options: null as
+    | {
+        fileMustExist?: boolean;
+        readonly?: boolean;
+      }
+    | null
+    | undefined,
+}));
+
+vi.mock("better-sqlite3", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("better-sqlite3")>();
+  const Database = actual.default;
+  function TrackingDatabase(
+    filePath: string,
+    options?: { fileMustExist?: boolean; readonly?: boolean },
+  ) {
+    sqliteOpen.options = options;
+    return new Database(filePath, options);
+  }
+  TrackingDatabase.prototype = Database.prototype;
+  Object.assign(TrackingDatabase, Database);
+  return { default: TrackingDatabase };
+});
+
 import { readBibleModule } from "./readBibleModule.ts";
 
 const directories: string[] = [];
@@ -75,6 +101,16 @@ describe("readBibleModule", () => {
     directories.push(dir);
     const filePath = path.join(dir, "Missing.SQLite3");
     expect(() => readBibleModule(filePath)).toThrow();
+    expect(existsSync(filePath)).toBe(false);
+  });
+
+  it("opens the database read-only and requires the file to exist", () => {
+    const filePath = createModule("ESV.SQLite3");
+    readBibleModule(filePath);
+    expect(sqliteOpen.options).toEqual({
+      fileMustExist: true,
+      readonly: true,
+    });
   });
 
   it("uses the file name as the module id", () => {
