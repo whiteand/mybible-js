@@ -21,10 +21,20 @@ describe("parseBibleModuleInfo", () => {
     });
   });
 
-  it("accepts Original as a language", () => {
-    expect(parseBibleModuleInfo(validInfo({ language: "Original" })).language).toBe(
-      "Original",
-    );
+  it.each(["uk", "en", "grc", "ru", "Original"] as const)(
+    "accepts %s as a language",
+    (language) => {
+      expect(parseBibleModuleInfo(validInfo({ language })).language).toBe(
+        language,
+      );
+    },
+  );
+
+  it("accepts the el/en hyperlink language", () => {
+    expect(
+      parseBibleModuleInfo(validInfo({ hyperlinkLanguages: "el/en" }))
+        .hyperlinkLanguages,
+    ).toBe("el/en");
   });
 
   it("converts a true flag into a boolean", () => {
