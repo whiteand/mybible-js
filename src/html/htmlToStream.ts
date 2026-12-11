@@ -23,7 +23,7 @@ class Tokenizer {
     if (ind !== 0) {
       return {
         action: "text",
-        textContent: this.take(ind < 0 ? this.text.length : ind),
+        textContent: this.take(ind === -1 ? this.text.length : ind),
       };
     }
     return this.nextElementToken();
@@ -47,14 +47,14 @@ class Tokenizer {
       }
     }
 
-    const unknownTagNameMatch = /^<\/?(.*?)\/?>/.exec(this.text);
-    if (unknownTagNameMatch) {
-      throw new Error(
-        `Failed to element: ${unknownTagNameMatch[1]?.toUpperCase()}`,
-      );
+    const unknownTagNameMatch = /<\/?([A-Za-z][\w:-]*)/.exec(this.text);
+    if (!unknownTagNameMatch?.[1]) {
+      throw new Error(`Failed to parse:\n${JSON.stringify(this.text)}`);
     }
 
-    throw new Error(`Failed to parse:\n${JSON.stringify(this.text)}`);
+    throw new Error(
+      `Failed to element: ${unknownTagNameMatch[1].toUpperCase()}`,
+    );
   }
 }
 

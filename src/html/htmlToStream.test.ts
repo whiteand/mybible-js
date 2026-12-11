@@ -139,6 +139,14 @@ describe("htmlToStream", () => {
   });
 
   it("throws when the tag is not part of the verse HTML subset", () => {
-    expect(() => stream("<div>x</div>")).toThrow("Failed to element: DIV");
+    expect(() => stream("<div>")).toThrow("Failed to element: DIV");
+  });
+
+  it("throws for an unknown closing tag", () => {
+    expect(() => stream("</div>")).toThrow("Failed to element: DIV");
+  });
+
+  it("throws a parse error for a bare less-than", () => {
+    expect(() => stream("<")).toThrow(/Failed to parse/);
   });
 });
