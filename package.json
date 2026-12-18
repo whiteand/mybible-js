@@ -30,6 +30,8 @@
     "prepublish": "npm run typecheck && npm run test && npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "lint:fallow": "npx fallow health",
+    "lint": "npm run lint:fallow && npm run test && npm run stryker",
     "test:coverage": "vitest run --coverage",
     "stryker": "stryker run"
   },

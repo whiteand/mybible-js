@@ -49,4 +49,8 @@ describe("htmlToStrongIds", () => {
   it("ignores self-closed tags inside a Strong's number", () => {
     expect(htmlToStrongIds("<S>1<pb/>2</S>")).toEqual(["1", "2"]);
   });
+
+  it("ignores a self-closed Strong's tag", () => {
+    expect(htmlToStrongIds("<S>1<S/>2</S>")).toEqual(["1", "2"]);
+  });
 });
