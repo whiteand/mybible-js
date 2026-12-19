@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bibleInfoKeyFromSqlName, parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { snakeCaseToCamelCase } from "./utils/snakeCaseToCamelCase.ts";
 
-function validInfo(extra: Record<string, string> = {}): Record<string, string> {
+function validInfo(extra: Readonly<Record<string, string>> = {}): Record<string, string> {
   return {
     description: "English Standard Version",
     historyOfChanges: "Initial",
@@ -78,11 +78,11 @@ describe("parseBibleModuleInfo", () => {
   });
 
   it("throws when a flag is not true or false", () => {
-    expect(() => parseBibleModuleInfo(validInfo({ rightToLeft: "yes" }))).toThrow(/Invalid info/);
+    expect(() => parseBibleModuleInfo(validInfo({ rightToLeft: "yes" }))).toThrow(/Invalid info/u);
   });
 
   it("names the module in the error when description is absent", () => {
-    expect(() => parseBibleModuleInfo({ rightToLeft: "yes" })).toThrow(/Invalid info in module/);
+    expect(() => parseBibleModuleInfo({ rightToLeft: "yes" })).toThrow(/Invalid info in module/u);
   });
 });
 

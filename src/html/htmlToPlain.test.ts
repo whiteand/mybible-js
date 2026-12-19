@@ -84,7 +84,7 @@ describe("htmlToPlain", () => {
       expected:
         "\n  Ἰδοὺ ἡ παρθένος ἐν γαστρὶ ἕξει καὶ τέξεται υἱόν,\nκαὶ καλέσουσιν τὸ ὄνομα αὐτοῦ Ἐμμανουήλ,\n\nὅ ἐστιν μεθερμηνευόμενον Μεθ᾽ ἡμῶν ὁ θεός.",
     },
-  ])("$name", ({ html, expected }) => {
+  ])("$name", ({ html, expected }: Readonly<{ html: string; expected: string }>) => {
     expect(plain(html)).toBe(expected);
   });
 });

@@ -1,54 +1,54 @@
 import type { BibleModuleInfo } from "./bibleModuleInfo.ts";
 
 export interface VerseRow {
-  bookNumber: number;
-  chapter: number;
-  verse: number;
-  text: string | null;
+  readonly bookNumber: number;
+  readonly chapter: number;
+  readonly verse: number;
+  readonly text: string | null;
 }
 
 export interface BookRow {
-  bookNumber: number;
-  shortName: string;
-  longName: string;
-  bookColor: string;
-  title?: string;
-  sortingOrder?: number;
-  isPresent?: boolean;
+  readonly bookNumber: number;
+  readonly shortName: string;
+  readonly longName: string;
+  readonly bookColor: string;
+  readonly title?: string;
+  readonly sortingOrder?: number;
+  readonly isPresent?: boolean;
 }
 
 export interface IntroductionRow {
-  bookNumber: number;
-  introduction: string;
+  readonly bookNumber: number;
+  readonly introduction: string;
 }
 
 export interface StoryRow {
-  bookNumber: number;
-  chapter: number;
-  verse: number;
-  orderIfSeveral: number | null;
-  title: string;
+  readonly bookNumber: number;
+  readonly chapter: number;
+  readonly verse: number;
+  readonly orderIfSeveral: number | null;
+  readonly title: string;
 }
 
 export interface MorphologyIndicationRow {
-  indication: string;
-  applicableTo: string;
-  language: string | null;
-  meaning: string;
+  readonly indication: string;
+  readonly applicableTo: string;
+  readonly language: string | null;
+  readonly meaning: string;
 }
 
 export interface MorphologyTopicRow {
-  indication: string;
-  topic: string;
+  readonly indication: string;
+  readonly topic: string;
 }
 
 export interface BibleModule {
-  id: string;
-  verses: VerseRow[];
-  books: BookRow[];
-  info: BibleModuleInfo;
-  introductions: IntroductionRow[];
-  stories: StoryRow[];
-  morphologyIndications: MorphologyIndicationRow[];
-  morphologyTopics: MorphologyTopicRow[];
+  readonly id: string;
+  readonly verses: readonly VerseRow[];
+  readonly books: readonly BookRow[];
+  readonly info: BibleModuleInfo;
+  readonly introductions: readonly IntroductionRow[];
+  readonly stories: readonly StoryRow[];
+  readonly morphologyIndications: readonly MorphologyIndicationRow[];
+  readonly morphologyTopics: readonly MorphologyTopicRow[];
 }

@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { getChapters } from "./getChapters.ts";
 import type { BibleModule, VerseRow } from "./types.ts";
 
-function moduleWith(verses: VerseRow[]): BibleModule {
+function moduleWith(verses: readonly VerseRow[]): BibleModule {
   return {
     id: "test",
     verses,
     books: [],
-    info: {} as BibleModule["info"],
+    info: parseBibleModuleInfo({ description: "test" }),
     introductions: [],
     stories: [],
     morphologyIndications: [],

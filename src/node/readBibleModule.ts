@@ -36,7 +36,7 @@ ORDER BY bookNumber ASC, chapter ASC, verse ASC;
   return statement.all();
 }
 
-function bookSelectList(columns: Set<string>, includeBooksAll: boolean): string {
+function bookSelectList(columns: ReadonlySet<string>, includeBooksAll: boolean): string {
   const fields = [
     "book_number AS bookNumber",
     "short_name AS shortName",
@@ -53,19 +53,18 @@ function bookSelectList(columns: Set<string>, includeBooksAll: boolean): string 
   return fields.join(", ");
 }
 
-function mapBookRow(row: Record<string, unknown>): BookRow {
-  const book: BookRow = {
+function mapBookRow(row: Readonly<Record<string, unknown>>): BookRow {
+  const title = textValue(row.title);
+  const sortingOrder = optionalNumber(row.sortingOrder);
+  return {
     bookNumber: Number(row.bookNumber),
     shortName: textValue(row.shortName),
     longName: textValue(row.longName),
     bookColor: textValue(row.bookColor),
+    ...(title === "" ? {} : { title }),
+    ...(sortingOrder === undefined ? {} : { sortingOrder }),
+    ...("isPresent" in row ? { isPresent: isPresentFlag(row.isPresent) } : {}),
   };
-  const title = textValue(row.title);
-  if (title !== "") book.title = title;
-  const sortingOrder = optionalNumber(row.sortingOrder);
-  if (sortingOrder !== undefined) book.sortingOrder = sortingOrder;
-  if ("isPresent" in row) book.isPresent = isPresentFlag(row.isPresent);
-  return book;
 }
 
 function readBooks(db: Database): BookRow[] {
@@ -83,7 +82,7 @@ ORDER BY ${orderBy};`,
   );
   return statement
     .all()
-    .map(mapBookRow)
+    .map((row: Readonly<Record<string, unknown>>) => mapBookRow(row))
     .filter((book) => book.isPresent !== false);
 }
 
@@ -99,7 +98,10 @@ ORDER BY name ASC;
   const rawInfo = Object.fromEntries(
     statement
       .all()
-      .map((row) => [bibleInfoKeyFromSqlName(row.name, snakeCaseToCamelCase), row.value]),
+      .map((row: Readonly<{ name: string; value: string }>) => [
+        bibleInfoKeyFromSqlName(row.name, snakeCaseToCamelCase),
+        row.value,
+      ]),
   );
   return parseBibleModuleInfo(rawInfo);
 }

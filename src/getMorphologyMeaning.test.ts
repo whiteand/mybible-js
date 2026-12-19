@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { getMorphologyMeaning, getMorphologyTopic } from "./getMorphologyMeaning.ts";
 import type { BibleModule } from "./types.ts";
 
@@ -10,7 +11,7 @@ function moduleWith(
     id: "test",
     verses: [],
     books: [],
-    info: {} as BibleModule["info"],
+    info: parseBibleModuleInfo({ description: "test" }),
     introductions: [],
     stories: [],
     morphologyIndications,

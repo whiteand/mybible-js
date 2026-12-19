@@ -1,7 +1,9 @@
-export function iteratorOf<T>(value: T): IteratorObject<T, void, unknown> {
+export function iteratorOf<T>(value: T): IteratorObject<T> {
   return [value].values();
 }
 
-export function concat<T>(...iters: Iterable<T>[]): IteratorObject<T> {
-  return iters.values().flatMap((x) => x);
+export function* concat<T>(...iters: readonly Iterable<T>[]): Generator<T> {
+  for (const iter of iters) {
+    yield* iter;
+  }
 }

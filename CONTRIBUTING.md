@@ -7,9 +7,10 @@ npm ci
 npm run typecheck
 npm run test
 npm run lint:fmt
+npm run lint:oxlint
 ```
 
-Day-to-day: change code under `src/`, keep tests next to the files they cover (`*.test.ts`), then run typecheck, tests, and `npm run lint:fmt`. Format with `npm run fmt`. Build with `npm run build` when you need `dist/`.
+Day-to-day: change code under `src/`, keep tests next to the files they cover (`*.test.ts`), then run typecheck, tests, `npm run lint:fmt`, and `npm run lint:oxlint`. Format with `npm run fmt`. Build with `npm run build` when you need `dist/`.
 
 ## Deploy
 

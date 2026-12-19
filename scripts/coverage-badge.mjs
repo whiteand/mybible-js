@@ -1,9 +1,21 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
+/** @type {unknown} */
 const summary = JSON.parse(readFileSync("coverage/coverage-summary.json", "utf8"));
-const pct = summary.total?.lines?.pct;
+const pct =
+  summary !== null &&
+  typeof summary === "object" &&
+  "total" in summary &&
+  summary.total !== null &&
+  typeof summary.total === "object" &&
+  "lines" in summary.total &&
+  summary.total.lines !== null &&
+  typeof summary.total.lines === "object" &&
+  "pct" in summary.total.lines
+    ? summary.total.lines.pct
+    : undefined;
 if (typeof pct !== "number") {
-  throw new Error("coverage/coverage-summary.json has no total.lines.pct");
+  throw new TypeError("coverage/coverage-summary.json has no total.lines.pct");
 }
 
 const value = `${Math.round(pct)}%`;
@@ -50,7 +62,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20
 
 writeFileSync(".github/badges/coverage.svg", svg);
 
+/** @param {string} text */
 function textWidth(text) {
+  /** @type {Record<string, number>} */
   const widths = {
     "%": 11,
     " ": 4,
@@ -75,7 +89,7 @@ function textWidth(text) {
     8: 7,
     9: 7,
   };
-  let width = 0;
-  for (const char of text) width += widths[char] ?? 7;
-  return width;
+  let total = 0;
+  for (const char of text) total += widths[char] ?? 7;
+  return total;
 }

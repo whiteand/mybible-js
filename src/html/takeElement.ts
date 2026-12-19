@@ -2,14 +2,14 @@ import type { BibleHtmlNode, BibleHtmlTag } from "./types.ts";
 
 export function skipUntilElementEnd(
   firstNode: BibleHtmlTag,
-  it: IteratorObject<BibleHtmlNode, void, unknown>,
-): [elementStream: BibleHtmlNode[], restStream: IteratorObject<BibleHtmlNode, void, unknown>] {
+  it: IteratorObject<BibleHtmlNode>,
+): [elementStream: BibleHtmlNode[], restStream: IteratorObject<BibleHtmlNode>] {
   const stack = [firstNode.tagName];
   const prefix: BibleHtmlNode[] = [firstNode];
 
   while (stack.length > 0) {
     const nodeEntry = it.next();
-    if (nodeEntry.done) {
+    if (nodeEntry.done === true) {
       throw new Error(`Not closed tags: ${stack.join(", ")}`);
     }
     const node = nodeEntry.value;
@@ -31,10 +31,10 @@ export function skipUntilElementEnd(
 
 export function takeElement(
   nodes: Iterable<BibleHtmlNode>,
-): [prefix: BibleHtmlNode[], suffix: IteratorObject<BibleHtmlNode, void, unknown>] {
+): [prefix: BibleHtmlNode[], suffix: IteratorObject<BibleHtmlNode>] {
   const it = Iterator.from(nodes);
   const firstEntry = it.next();
-  if (firstEntry.done) {
+  if (firstEntry.done === true) {
     return [[], it];
   }
   const firstNode = firstEntry.value;

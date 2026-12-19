@@ -1,8 +1,8 @@
 import type { BibleModule, MorphologyIndicationRow } from "./types.ts";
 
 export interface MorphologyLookupOptions {
-  lexiconLanguage?: string;
-  uiLanguage?: string;
+  readonly lexiconLanguage?: string;
+  readonly uiLanguage?: string;
 }
 
 function languageKey(language: string | null | undefined): string {
@@ -10,7 +10,7 @@ function languageKey(language: string | null | undefined): string {
 }
 
 function findMeaning(
-  rows: MorphologyIndicationRow[],
+  rows: readonly MorphologyIndicationRow[],
   indication: string,
   language: string | undefined,
 ): string | null {

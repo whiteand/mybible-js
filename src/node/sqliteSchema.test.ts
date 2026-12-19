@@ -38,12 +38,17 @@ describe("sqliteSchema", () => {
 
   it("throws when a required table is absent", () => {
     const db = openTempDb();
-    expect(() => requireTable(db, "verses")).toThrow("Missing required table: verses");
+    expect(() => {
+      requireTable(db, "verses");
+    }).toThrow("Missing required table: verses");
     db.close();
   });
 
   it("normalizes text, numbers, and present flags", () => {
     expect(textValue(12)).toBe("12");
+    expect(textValue(true)).toBe("true");
+    expect(textValue(1n)).toBe("1");
+    expect(textValue({ id: 1 })).toBe("");
     expect(textValue(null)).toBe("");
     expect(optionalNumber("3")).toBe(3);
     expect(optionalNumber(null)).toBeUndefined();
@@ -55,8 +60,9 @@ describe("sqliteSchema", () => {
     expect(isPresentFlag(false)).toBe(false);
     expect(isPresentFlag(1)).toBe(true);
     expect(isPresentFlag(null)).toBe(true);
-    expect(isPresentFlag(undefined)).toBe(true);
-    expect(optionalNumber(undefined)).toBeUndefined();
-    expect(textValue(undefined)).toBe("");
+    const missing = undefined;
+    expect(isPresentFlag(missing)).toBe(true);
+    expect(optionalNumber(missing)).toBeUndefined();
+    expect(textValue(missing)).toBe("");
   });
 });

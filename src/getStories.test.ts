@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { getStories } from "./getStories.ts";
 import type { BibleModule, StoryRow } from "./types.ts";
 
@@ -17,12 +18,12 @@ const second: StoryRow = {
   title: "Second",
 };
 
-function moduleWith(stories: StoryRow[]): BibleModule {
+function moduleWith(stories: readonly StoryRow[]): BibleModule {
   return {
     id: "test",
     verses: [],
     books: [],
-    info: {} as BibleModule["info"],
+    info: parseBibleModuleInfo({ description: "test" }),
     introductions: [],
     stories,
     morphologyIndications: [],

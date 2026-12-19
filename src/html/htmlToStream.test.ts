@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { htmlToStream } from "./htmlToStream.ts";
 import type { BibleHtmlNode } from "./types.ts";
 
@@ -145,6 +145,6 @@ describe("htmlToStream", () => {
   });
 
   it("throws a parse error for a bare less-than", () => {
-    expect(() => stream("<")).toThrow(/Failed to parse/);
+    expect(() => stream("<")).toThrow(/Failed to parse/u);
   });
 });

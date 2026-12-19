@@ -35,11 +35,11 @@ function* actionToPlain(action: BibleHtmlTag): Generator<string, void, unknown> 
 }
 
 export function* streamToPlain(nodes: Iterable<BibleHtmlNode>): Generator<string, void, unknown> {
-  let nodesIt: IteratorObject<BibleHtmlNode, void, unknown> = Iterator.from(nodes);
+  let nodesIt: IteratorObject<BibleHtmlNode> = Iterator.from(nodes);
 
   while (true) {
     const entry = nodesIt.next();
-    if (entry.done) break;
+    if (entry.done === true) break;
     const action = entry.value;
     if (action.action === "text") {
       yield action.textContent;

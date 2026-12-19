@@ -21,12 +21,14 @@ export type BibleHtmlTagName =
   | "indent";
 
 export type BibleHtmlTag = {
-  action: "enter" | "leave" | "self-closed";
-  tagName: BibleHtmlTagName;
+  readonly action: "enter" | "leave" | "self-closed";
+  readonly tagName: BibleHtmlTagName;
 };
 
-export type BibleHtmlNode = { action: "text"; textContent: string } | BibleHtmlTag;
+export type BibleHtmlNode =
+  | { readonly action: "text"; readonly textContent: string }
+  | BibleHtmlTag;
 
 export type TagConfig = {
-  tagName: BibleHtmlTagName;
+  readonly tagName: BibleHtmlTagName;
 };

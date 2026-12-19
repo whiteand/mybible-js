@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BookNumber } from "./bookNumber.ts";
+import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { getVerseBy } from "./getVerseBy.ts";
 import type { BibleModule, VerseRow } from "./types.ts";
 
@@ -17,12 +18,12 @@ const john12: VerseRow = {
   text: "He was in the beginning",
 };
 
-function moduleWith(verses: VerseRow[]): BibleModule {
+function moduleWith(verses: readonly VerseRow[]): BibleModule {
   return {
     id: "test",
     verses,
     books: [],
-    info: {} as BibleModule["info"],
+    info: parseBibleModuleInfo({ description: "test" }),
     introductions: [],
     stories: [],
     morphologyIndications: [],
@@ -40,8 +41,8 @@ describe("getVerseBy", () => {
   });
 
   it("returns the first verse that matches", () => {
-    expect(
-      getVerseBy(moduleWith([john11, john12]), (verse) => verse.bookNumber === BookNumber.John),
-    ).toBe(john11);
+    expect(getVerseBy(moduleWith([john11, john12]), (verse) => verse.bookNumber === 500)).toBe(
+      john11,
+    );
   });
 });

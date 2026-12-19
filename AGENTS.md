@@ -35,9 +35,10 @@ Package manager is [nub](https://github.com/nubjs/nub) (`packageManager` in `pac
 - Mutation tests: `nub run stryker`
 - Format: `nub run fmt` (`oxfmt`)
 - Format check: `nub run lint:fmt` (`oxfmt --check`)
-- `prepublish` runs typecheck, test, then build
+- Lint: `nub run lint:oxlint` (`oxlint --deny-warnings`)
+- `prepublish` runs `lint:full`, then build
 
-There is no ESLint script. Typecheck, tests, and `lint:fmt` are the checks.
+There is no ESLint script. Typecheck, tests, `lint:fmt`, and `lint:oxlint` are the checks.
 
 ## Working on the code
 

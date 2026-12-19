@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { getIntroduction } from "./getIntroduction.ts";
 import type { BibleModule } from "./types.ts";
 
@@ -7,7 +8,7 @@ function moduleWith(introductions: BibleModule["introductions"]): BibleModule {
     id: "test",
     verses: [],
     books: [],
-    info: {} as BibleModule["info"],
+    info: parseBibleModuleInfo({ description: "test" }),
     introductions,
     stories: [],
     morphologyIndications: [],

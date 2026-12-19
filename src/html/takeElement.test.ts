@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { takeElement } from "./takeElement.ts";
 import type { BibleHtmlNode } from "./types.ts";
 
-function taken(nodes: BibleHtmlNode[]): {
+function taken(nodes: readonly BibleHtmlNode[]): {
   element: BibleHtmlNode[];
   rest: BibleHtmlNode[];
 } {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BookNumber } from "./bookNumber.ts";
+import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { getBookBy } from "./getBookBy.ts";
 import type { BibleModule, BookRow } from "./types.ts";
 
@@ -17,12 +18,12 @@ const matthew: BookRow = {
   bookColor: "0000ff",
 };
 
-function moduleWith(books: BookRow[]): BibleModule {
+function moduleWith(books: readonly BookRow[]): BibleModule {
   return {
     id: "test",
     verses: [],
     books,
-    info: {} as BibleModule["info"],
+    info: parseBibleModuleInfo({ description: "test" }),
     introductions: [],
     stories: [],
     morphologyIndications: [],
@@ -40,8 +41,8 @@ describe("getBookBy", () => {
   });
 
   it("returns the first book that matches", () => {
-    expect(
-      getBookBy(moduleWith([genesis, matthew]), (book) => book.bookNumber >= BookNumber.Matthew),
-    ).toBe(matthew);
+    expect(getBookBy(moduleWith([genesis, matthew]), (book) => book.bookNumber >= 470)).toBe(
+      matthew,
+    );
   });
 });

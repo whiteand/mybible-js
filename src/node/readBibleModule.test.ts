@@ -18,16 +18,16 @@ vi.mock("better-sqlite3", async (importOriginal) => {
   const actual = await importOriginal<{
     default: typeof import("better-sqlite3");
   }>();
-  const Database = actual.default;
+  const ActualDatabase = actual.default;
   function TrackingDatabase(
     filePath: string,
-    options?: { fileMustExist?: boolean; readonly?: boolean },
+    options?: Readonly<{ fileMustExist?: boolean; readonly?: boolean }>,
   ) {
     sqliteOpen.options = options;
-    return new Database(filePath, options);
+    return new ActualDatabase(filePath, options);
   }
-  TrackingDatabase.prototype = Database.prototype;
-  Object.assign(TrackingDatabase, Database);
+  TrackingDatabase.prototype = ActualDatabase.prototype;
+  Object.assign(TrackingDatabase, ActualDatabase);
   return { default: TrackingDatabase };
 });
 
@@ -103,7 +103,7 @@ describe("readBibleModule", () => {
 
   it("throws when the file does not exist", () => {
     const filePath = tempPath("Missing.SQLite3");
-    expect(() => readBibleModule(filePath)).toThrow();
+    expect(() => readBibleModule(filePath)).toThrow(/unable to open database file/u);
     expect(existsSync(filePath)).toBe(false);
   });
 
@@ -478,6 +478,6 @@ describe("readBibleModule", () => {
     const db = new Database(filePath);
     db.exec(`CREATE TABLE info (name TEXT, value TEXT);`);
     db.close();
-    expect(() => readBibleModule(filePath)).toThrow(/Missing required table/);
+    expect(() => readBibleModule(filePath)).toThrow(/Missing required table/u);
   });
 });

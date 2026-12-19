@@ -8,9 +8,9 @@ class Tokenizer {
   constructor(private text: string) {
     const options = Object.keys(DEFINED_TAGS).join("|");
     const attributesPattern = `(\\s+(\\S+)=".*?")*`;
-    this.startTagRegex = new RegExp(`^<(${options})${attributesPattern}>`, "i");
-    this.closingTagRegex = new RegExp(`^</(${options})>`, "i");
-    this.selfClosingTagRegex = new RegExp(`^<(${options})\s*/>`, "i");
+    this.startTagRegex = new RegExp(`^<(${options})${attributesPattern}>`, "iu");
+    this.closingTagRegex = new RegExp(`^</(${options})>`, "iu");
+    this.selfClosingTagRegex = new RegExp(`^<(${options})\\s*/>`, "iu");
   }
   take(length: number): string {
     const res = this.text.slice(0, length);
@@ -37,7 +37,7 @@ class Tokenizer {
     ] as const) {
       let match = regex.exec(this.text);
       if (match) {
-        const key = match[1]!.toUpperCase() as keyof typeof DEFINED_TAGS;
+        const key = match[1]!.toUpperCase();
         this.take(match[0].length);
 
         return {
@@ -47,8 +47,8 @@ class Tokenizer {
       }
     }
 
-    const unknownTagNameMatch = /<\/?([A-Za-z][\w:-]*)/.exec(this.text);
-    if (!unknownTagNameMatch?.[1]) {
+    const unknownTagNameMatch = /<\/?([A-Za-z][\w:-]*)/u.exec(this.text);
+    if (unknownTagNameMatch?.[1] === undefined) {
       throw new Error(`Failed to parse:\n${JSON.stringify(this.text)}`);
     }
 

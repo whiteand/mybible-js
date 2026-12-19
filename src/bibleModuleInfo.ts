@@ -40,7 +40,7 @@ const isValidRawInfo = v({
 });
 
 type ReplaceBooleans<T> = {
-  [k in keyof T]: T[k] extends "true" | "false" | undefined ? boolean | undefined : T[k];
+  readonly [k in keyof T]: T[k] extends "true" | "false" | undefined ? boolean | undefined : T[k];
 };
 
 export type BibleModuleInfo = ReplaceBooleans<ValidatedBy<typeof isValidRawInfo>>;
@@ -57,15 +57,18 @@ export function bibleInfoKeyFromSqlName(
   return infoKeyFromName(toCamelCase(name));
 }
 
-export function parseBibleModuleInfo(rawInfo: Record<string, string>): BibleModuleInfo {
+export function parseBibleModuleInfo(rawInfo: Readonly<Record<string, string>>): BibleModuleInfo {
   if (!isValidRawInfo(rawInfo)) {
     throw new Error(
       `Invalid info in ${rawInfo.description ?? "module"}: \n${JSON.stringify(isValidRawInfo.explanations)}`,
     );
   }
-  return Object.fromEntries(
-    Object.entries(rawInfo)
-      .toSorted((a, b) => a[0].localeCompare(b[0]))
-      .map((x) => [x[0], x[1] === "true" ? true : x[1] === "false" ? false : x[1]]),
-  ) as BibleModuleInfo;
+  const parsedInfo: Record<string, string | boolean> = {};
+  for (const key of Object.keys(rawInfo).toSorted((left, right) => left.localeCompare(right))) {
+    const value = rawInfo[key]!;
+    parsedInfo[key] = value === "true" ? true : value === "false" ? false : value;
+  }
+  // Validation already accepted this object; the mapped quartet type is not inferred from the loop.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return parsedInfo as BibleModuleInfo;
 }

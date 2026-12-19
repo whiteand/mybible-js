@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BookNumber } from "./bookNumber.ts";
+import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
 import { getVerse } from "./getVerse.ts";
 import type { BibleModule, VerseRow } from "./types.ts";
 
@@ -17,12 +18,12 @@ const john11: VerseRow = {
   text: "In the beginning was the Word",
 };
 
-function moduleWith(verses: VerseRow[]): BibleModule {
+function moduleWith(verses: readonly VerseRow[]): BibleModule {
   return {
     id: "test",
     verses,
     books: [],
-    info: {} as BibleModule["info"],
+    info: parseBibleModuleInfo({ description: "test" }),
     introductions: [],
     stories: [],
     morphologyIndications: [],

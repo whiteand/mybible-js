@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { streamToHtml } from "./streamToHtml.ts";
 import type { BibleHtmlNode, BibleHtmlTagName } from "./types.ts";
 
-function html(nodes: BibleHtmlNode[]): string {
+function html(nodes: readonly BibleHtmlNode[]): string {
   return Array.from(streamToHtml(nodes)).join("");
 }
 
@@ -145,6 +145,8 @@ describe("streamToHtml", () => {
   });
 
   it("throws when the tag name is not defined", () => {
+    // The public node type excludes unknown tags; this asserts the runtime throw.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     const tagName = "missing" as BibleHtmlTagName;
     expect(() =>
       html([

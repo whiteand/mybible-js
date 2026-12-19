@@ -2,6 +2,7 @@
   "deno.enable": false,
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
+  "oxc.typeAware": true,
   "editor.formatOnSaveMode": "file",
   "[typescript]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"

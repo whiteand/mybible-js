@@ -11,9 +11,9 @@ function isFootnoteEnterOrLeave(
   return isEnterOrLeave(node) && node.tagName === "footnote";
 }
 
-function pushMarker(markers: string[], current: string): void {
+function markerFrom(current: string): string | null {
   const marker = current.trim();
-  if (marker !== "") markers.push(marker);
+  return marker === "" ? null : marker;
 }
 
 export function htmlToFootnoteMarkers(textHtml: string): string[] {
@@ -31,7 +31,8 @@ export function htmlToFootnoteMarkers(textHtml: string): string[] {
     }
     footnoteDepth -= 1;
     if (footnoteDepth === 0) {
-      pushMarker(markers, current);
+      const marker = markerFrom(current);
+      if (marker !== null) markers.push(marker);
       current = "";
     }
   }
