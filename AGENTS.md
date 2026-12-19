@@ -6,18 +6,18 @@
 ## Layout
 
 - `src/index.ts` — package root entry. Re-export lookups, types, and path helpers; add them to the export check in `src/index.test.ts`.
-- `src/html/` — HTML entry (`@whiteand/mybible/html`). Public helpers are `htmlToPlain`, `htmlToStrongIds`, `htmlToStream`, and `streamToHtml` (`src/html/index.ts`); add them to the check in `src/html/index.test.ts`. `tags.ts`, `types.ts`, and `takeElement.ts` stay internal.
-- `src/node/` — Node entry (`@whiteand/mybible/node`). Public helpers via `src/node/index.ts`; add Node-only exports to the check in `src/node/index.test.ts`. `readBibleModule.ts` opens the database read-only (`fileMustExist: true`) and loads `info`, `books`, and `verses`.
-- `src/bibleModulePath.ts` — accepts `*.SQLite3` and rejects `*.commentaries.SQLite3` and `*.dictionary.SQLite3`.
+- `src/html/` — HTML entry (`@whiteand/mybible/html`). Public helpers are `htmlToPlain`, `htmlToStrongIds`, `htmlToFootnoteMarkers`, `htmlToStream`, and `streamToHtml` (`src/html/index.ts`); add them to the check in `src/html/index.test.ts`. `tags.ts`, `types.ts`, and `takeElement.ts` stay internal.
+- `src/node/` — Node entry (`@whiteand/mybible/node`). Public helpers via `src/node/index.ts`; add Node-only exports to the check in `src/node/index.test.ts`. `readBibleModule.ts` opens the database read-only (`fileMustExist: true`), prefers `books_all` over `books`, and loads optional introductions, stories, and morphology tables.
+- `src/bibleModulePath.ts` — accepts Bible `*.SQLite3` files and rejects the other MyBible module suffixes.
 - `src/bibleModuleInfo.ts` — validates the `info` table with quartet. Not a package entry.
-- `src/bookNumber.ts` — MyBible book numbers taken from `ESV.SQLite3` (Matthew is `470`). Numbers have gaps. Do not renumber or invent missing books.
-- `src/strongLanguage.ts` — `"H"` before Matthew, `"G"` from `BookNumber.Matthew` up.
-- `src/getBookBy*.ts`, `src/getVerse*.ts` — in-memory lookups. Return `null` when nothing matches. `longName` is case-sensitive.
+- `src/bookNumber.ts` — canonical MyBible book numbers from the format books reference (Matthew is `470`). Numbers have gaps. Do not renumber or invent missing books.
+- `src/strongLanguage.ts` — `"H"` before Matthew, `"G"` from `BookNumber.Matthew` up, unless a module prefix overrides that rule.
+- `src/getBookBy*.ts`, `src/getVerse*.ts`, `src/getChapters.ts`, `src/getIntroduction.ts`, `src/getStories.ts`, `src/getMorphologyMeaning.ts` — in-memory lookups. Return `null` or an empty list when nothing matches. `longName` is case-sensitive.
 - `src/types.ts`, `src/utils/` — internal. `utils/` is not part of the package API.
 - `sources/` — local `.SQLite3` files. Gitignored. Tests must not read it.
 
 
-SQLite columns are `snake_case`. Map them to `camelCase` in SQL aliases or `snakeCaseToCamelCase`. Schema the reader expects: `info(name, value)`, `books(book_number, short_name, long_name, book_color)`, `verses(book_number, chapter, verse, text)`.
+SQLite columns are `snake_case`. Map them to `camelCase` in SQL aliases or `snakeCaseToCamelCase`. Schema the reader expects: `info(name, value)`, `books` or `books_all`, `verses(book_number, chapter, verse, text)`, and optional `introductions`, `stories`, `morphology_indications`, and `morphology_topics`.
 
 Verse HTML uses the short tags in `DEFINED_TAGS` (`E`, `F`, `S`, `M`, `N`, `PB`, `I`, `T`, `J`, `SMALL`, `BR`, `H`). Unknown tags throw. `htmlToPlain` drops footnote, Strong's, morphology, and note contents. `htmlToStream` and `streamToHtml` are inverses.
 

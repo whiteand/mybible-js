@@ -9,6 +9,10 @@ export function isNewTestamentBook(bookNumber: number): boolean {
   return bookNumber >= FIRST_NEW_TESTAMENT_BOOK_NUMBER;
 }
 
-export function strongLanguageForBook(bookNumber: number): StrongLanguage {
+export function strongLanguageForBook(
+  bookNumber: number,
+  prefix?: StrongLanguage,
+): StrongLanguage {
+  if (prefix === "G" || prefix === "H") return prefix;
   return isNewTestamentBook(bookNumber) ? "G" : "H";
 }

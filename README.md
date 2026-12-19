@@ -32,9 +32,9 @@ if (verse?.text) {
 }
 ```
 
-`readBibleModule` opens the file read-only and returns `{ id, info, books, verses }`. The path must end in `.SQLite3`. Commentary (`.commentaries.SQLite3`) and dictionary (`.dictionary.SQLite3`) files are rejected.
+`readBibleModule` opens the file read-only and returns `{ id, info, books, verses, introductions, stories, morphologyIndications, morphologyTopics }`. The path must end in `.SQLite3` and must not use another module type suffix. The reader prefers `books_all` when that table is present.
 
-Book numbers follow the MyBible scheme (Matthew is `470`). `strongLanguageForBook` returns `"H"` for the Old Testament and `"G"` for the New Testament.
+Book numbers follow the MyBible scheme (Matthew is `470`). `strongLanguageForBook` returns `"H"` for the Old Testament and `"G"` for the New Testament, unless the module sets `strong_numbers_prefix`.
 
 ## Verse HTML
 
@@ -44,11 +44,15 @@ Verse `text` is a small HTML subset (emphasis, footnotes, Strong's numbers, and 
 | ------------------------------- | ----------------------------- |
 | `htmlToPlain`                   | Plain text                    |
 | `htmlToStrongIds`               | Strong's numbers in the verse |
+| `htmlToFootnoteMarkers`         | Footnote markers in the verse |
 | `htmlToStream` / `streamToHtml` | Token stream and the reverse  |
 
 ## Lookup
 
 - `getBookByNumber`, `getBookByLongName`, `getBookBy`
+- `getChapters`
 - `getVerse`, `getVerseBy`
+- `getIntroduction`, `getStories`
+- `getMorphologyMeaning`, `getMorphologyTopic`
 
 Lookups return `null` when nothing matches.

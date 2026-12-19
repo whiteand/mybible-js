@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BookNumber } from "./bookNumber.ts";
 
 describe("BookNumber", () => {
-  it("uses the MyBible book numbers from ESV.SQLite3", () => {
+  it("uses the canonical MyBible book numbers", () => {
     expect(BookNumber.Genesis).toBe(10);
     expect(BookNumber.Exodus).toBe(20);
     expect(BookNumber.Leviticus).toBe(30);
@@ -17,19 +17,32 @@ describe("BookNumber", () => {
     expect(BookNumber.SecondKings).toBe(120);
     expect(BookNumber.FirstChronicles).toBe(130);
     expect(BookNumber.SecondChronicles).toBe(140);
+    expect(BookNumber.PrayerOfManasseh).toBe(145);
     expect(BookNumber.Ezra).toBe(150);
     expect(BookNumber.Nehemiah).toBe(160);
+    expect(BookNumber.SecondEzra).toBe(165);
+    expect(BookNumber.Tobit).toBe(170);
+    expect(BookNumber.Judith).toBe(180);
     expect(BookNumber.Esther).toBe(190);
+    expect(BookNumber.RestOfEsther).toBe(192);
     expect(BookNumber.Job).toBe(220);
     expect(BookNumber.Psalm).toBe(230);
     expect(BookNumber.Proverbs).toBe(240);
     expect(BookNumber.Ecclesiastes).toBe(250);
     expect(BookNumber.SongOfSolomon).toBe(260);
+    expect(BookNumber.WisdomOfSolomon).toBe(270);
+    expect(BookNumber.Sirach).toBe(280);
     expect(BookNumber.Isaiah).toBe(290);
     expect(BookNumber.Jeremiah).toBe(300);
+    expect(BookNumber.PrayerOfAzariah).toBe(305);
     expect(BookNumber.Lamentations).toBe(310);
+    expect(BookNumber.EpistleOfJeremiah).toBe(315);
+    expect(BookNumber.Baruch).toBe(320);
+    expect(BookNumber.SongOfTheThree).toBe(323);
+    expect(BookNumber.Susanna).toBe(325);
     expect(BookNumber.Ezekiel).toBe(330);
     expect(BookNumber.Daniel).toBe(340);
+    expect(BookNumber.BelAndTheDragon).toBe(345);
     expect(BookNumber.Hosea).toBe(350);
     expect(BookNumber.Joel).toBe(360);
     expect(BookNumber.Amos).toBe(370);
@@ -42,6 +55,11 @@ describe("BookNumber", () => {
     expect(BookNumber.Haggai).toBe(440);
     expect(BookNumber.Zechariah).toBe(450);
     expect(BookNumber.Malachi).toBe(460);
+    expect(BookNumber.FirstMaccabees).toBe(462);
+    expect(BookNumber.SecondMaccabees).toBe(464);
+    expect(BookNumber.ThirdMaccabees).toBe(466);
+    expect(BookNumber.FourthMaccabees).toBe(467);
+    expect(BookNumber.SecondEsdras).toBe(468);
     expect(BookNumber.Matthew).toBe(470);
     expect(BookNumber.Mark).toBe(480);
     expect(BookNumber.Luke).toBe(490);
@@ -69,5 +87,6 @@ describe("BookNumber", () => {
     expect(BookNumber.ThirdJohn).toBe(710);
     expect(BookNumber.Jude).toBe(720);
     expect(BookNumber.Revelation).toBe(730);
+    expect(BookNumber.Laodiceans).toBe(780);
   });
 });

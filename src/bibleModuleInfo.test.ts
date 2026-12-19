@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseBibleModuleInfo } from "./bibleModuleInfo.ts";
+import {
+  bibleInfoKeyFromSqlName,
+  parseBibleModuleInfo,
+} from "./bibleModuleInfo.ts";
+import { snakeCaseToCamelCase } from "./utils/snakeCaseToCamelCase.ts";
 
 function validInfo(
   extra: Record<string, string> = {},
@@ -21,7 +25,7 @@ describe("parseBibleModuleInfo", () => {
     });
   });
 
-  it.each(["uk", "en", "grc", "ru", "Original"] as const)(
+  it.each(["uk", "en", "grc", "ru", "Original", "de", "zh Simplified"] as const)(
     "accepts %s as a language",
     (language) => {
       expect(parseBibleModuleInfo(validInfo({ language })).language).toBe(
@@ -30,11 +34,11 @@ describe("parseBibleModuleInfo", () => {
     },
   );
 
-  it("accepts the el/en hyperlink language", () => {
+  it("accepts a slash-separated hyperlink language list", () => {
     expect(
-      parseBibleModuleInfo(validInfo({ hyperlinkLanguages: "el/en" }))
+      parseBibleModuleInfo(validInfo({ hyperlinkLanguages: "el/iw/en" }))
         .hyperlinkLanguages,
-    ).toBe("el/en");
+    ).toBe("el/iw/en");
   });
 
   it("converts a true flag into a boolean", () => {
@@ -56,11 +60,21 @@ describe("parseBibleModuleInfo", () => {
     ).toBe("Chapter");
   });
 
-  it("accepts the Greek Strong's prefix", () => {
+  it("accepts a Greek or Hebrew Strong's prefix", () => {
     expect(
       parseBibleModuleInfo(validInfo({ strongNumbersPrefix: "G" }))
         .strongNumbersPrefix,
     ).toBe("G");
+    expect(
+      parseBibleModuleInfo(validInfo({ strongNumbersPrefix: "H" }))
+        .strongNumbersPrefix,
+    ).toBe("H");
+  });
+
+  it("keeps an unknown field", () => {
+    expect(
+      parseBibleModuleInfo(validInfo({ publisher: "Crossway" })),
+    ).toMatchObject({ publisher: "Crossway" });
   });
 
   it("returns fields in sorted order", () => {
@@ -79,28 +93,28 @@ describe("parseBibleModuleInfo", () => {
     ]);
   });
 
-  it("throws when a required field is missing", () => {
+  it("accepts a module with no description", () => {
     const { description: _description, ...withoutDescription } = validInfo();
-    expect(() => parseBibleModuleInfo(withoutDescription)).toThrow(
-      /Invalid info/,
-    );
-  });
-
-  it("throws when the language is not allowed", () => {
-    expect(() =>
-      parseBibleModuleInfo(validInfo({ language: "de" })),
-    ).toThrow(/Invalid info/);
-  });
-
-  it("throws when an unknown field is present", () => {
-    expect(() =>
-      parseBibleModuleInfo(validInfo({ publisher: "Crossway" })),
-    ).toThrow(/Invalid info/);
+    expect(parseBibleModuleInfo(withoutDescription).language).toBe("en");
   });
 
   it("throws when a flag is not true or false", () => {
     expect(() =>
       parseBibleModuleInfo(validInfo({ rightToLeft: "yes" })),
     ).toThrow(/Invalid info/);
+  });
+
+  it("names the module in the error when description is absent", () => {
+    expect(() => parseBibleModuleInfo({ rightToLeft: "yes" })).toThrow(
+      /Invalid info in module/,
+    );
+  });
+});
+
+describe("bibleInfoKeyFromSqlName", () => {
+  it("maps digits0-9 to a JavaScript key", () => {
+    expect(bibleInfoKeyFromSqlName("digits0-9", snakeCaseToCamelCase)).toBe(
+      "digits0To9",
+    );
   });
 });

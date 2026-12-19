@@ -33,4 +33,9 @@ describe("strongLanguageForBook", () => {
   it("uses Greek from Matthew onward", () => {
     expect(strongLanguageForBook(BookNumber.Matthew)).toBe("G");
   });
+
+  it("uses a module Strong's prefix when one is set", () => {
+    expect(strongLanguageForBook(BookNumber.Genesis, "G")).toBe("G");
+    expect(strongLanguageForBook(BookNumber.John, "H")).toBe("H");
+  });
 });

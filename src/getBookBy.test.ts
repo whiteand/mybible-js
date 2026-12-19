@@ -23,6 +23,10 @@ function moduleWith(books: BookRow[]): BibleModule {
     verses: [],
     books,
     info: {} as BibleModule["info"],
+    introductions: [],
+    stories: [],
+    morphologyIndications: [],
+    morphologyTopics: [],
   };
 }
 

@@ -15,7 +15,9 @@ const sqliteOpen = vi.hoisted(() => ({
 }));
 
 vi.mock("better-sqlite3", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("better-sqlite3")>();
+  const actual = await importOriginal<{
+    default: typeof import("better-sqlite3");
+  }>();
   const Database = actual.default;
   function TrackingDatabase(
     filePath: string,
@@ -39,10 +41,14 @@ afterEach(() => {
   }
 });
 
-function createModule(fileName: string): string {
+function tempPath(fileName: string): string {
   const dir = mkdtempSync(path.join(tmpdir(), "mybible-"));
   directories.push(dir);
-  const filePath = path.join(dir, fileName);
+  return path.join(dir, fileName);
+}
+
+function createModule(fileName: string): string {
+  const filePath = tempPath(fileName);
   const db = new Database(filePath);
   db.exec(`
     CREATE TABLE info (
@@ -71,6 +77,7 @@ function createModule(fileName: string): string {
   insertInfo.run("description", "Test module");
   insertInfo.run("history_of_changes", "Initial");
   insertInfo.run("strong_numbers", "true");
+  insertInfo.run("digits0-9", "0123456789");
 
   const insertBook = db.prepare(
     "INSERT INTO books (book_number, short_name, long_name, book_color) VALUES (?, ?, ?, ?)",
@@ -97,9 +104,7 @@ describe("readBibleModule", () => {
   });
 
   it("throws when the file does not exist", () => {
-    const dir = mkdtempSync(path.join(tmpdir(), "mybible-"));
-    directories.push(dir);
-    const filePath = path.join(dir, "Missing.SQLite3");
+    const filePath = tempPath("Missing.SQLite3");
     expect(() => readBibleModule(filePath)).toThrow();
     expect(existsSync(filePath)).toBe(false);
   });
@@ -120,9 +125,14 @@ describe("readBibleModule", () => {
 
   it("returns books in book-number order", () => {
     const filePath = createModule("ESV.SQLite3");
-    expect(readBibleModule(filePath).books.map((book) => book.bookNumber)).toEqual([
-      10, 470,
-    ]);
+    const books = readBibleModule(filePath).books;
+    expect(books.map((book) => book.bookNumber)).toEqual([10, 470]);
+    expect(books[0]).toStrictEqual({
+      bookNumber: 10,
+      shortName: "Gen",
+      longName: "Genesis",
+      bookColor: "000000",
+    });
   });
 
   it("returns verses in book, chapter, and verse order", () => {
@@ -146,9 +156,335 @@ describe("readBibleModule", () => {
     const filePath = createModule("ESV.SQLite3");
     expect(readBibleModule(filePath).info).toEqual({
       description: "Test module",
+      digits0To9: "0123456789",
       historyOfChanges: "Initial",
       language: "en",
       strongNumbers: true,
     });
+  });
+
+  it("returns empty optional tables when they are absent", () => {
+    const module = readBibleModule(createModule("ESV.SQLite3"));
+    expect(module.introductions).toEqual([]);
+    expect(module.stories).toEqual([]);
+    expect(module.morphologyIndications).toEqual([]);
+    expect(module.morphologyTopics).toEqual([]);
+  });
+
+  it("prefers books_all and keeps only present books", () => {
+    const filePath = tempPath("ESV.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT
+      );
+      CREATE TABLE books_all (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, title TEXT,
+        book_color TEXT, is_present BOOLEAN, sorting_order NUMERIC
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (10, 'Gen', 'Genesis', '#ccccff');
+      INSERT INTO books_all VALUES
+        (470, 'Mat', 'Matthew', 'Matthew', '#ff6600', 1, 2),
+        (10, 'Gen', 'Genesis', 'Genesis', '#ccccff', 1, 1),
+        (20, 'Exo', 'Exodus', '', '#ccccff', 0, 3),
+        (30, 'Lev', 'Leviticus', NULL, '#ccccff', 1, 4),
+        (40, 'Num', 'Numbers', '', '#ccccff', 1, 5);
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+    `);
+    db.close();
+
+    expect(readBibleModule(filePath).books).toStrictEqual([
+      {
+        bookNumber: 10,
+        shortName: "Gen",
+        longName: "Genesis",
+        title: "Genesis",
+        bookColor: "#ccccff",
+        isPresent: true,
+        sortingOrder: 1,
+      },
+      {
+        bookNumber: 470,
+        shortName: "Mat",
+        longName: "Matthew",
+        title: "Matthew",
+        bookColor: "#ff6600",
+        isPresent: true,
+        sortingOrder: 2,
+      },
+      {
+        bookNumber: 30,
+        shortName: "Lev",
+        longName: "Leviticus",
+        bookColor: "#ccccff",
+        isPresent: true,
+        sortingOrder: 4,
+      },
+      {
+        bookNumber: 40,
+        shortName: "Num",
+        longName: "Numbers",
+        bookColor: "#ccccff",
+        isPresent: true,
+        sortingOrder: 5,
+      },
+    ]);
+  });
+
+  it("ignores is_present on the books table", () => {
+    const filePath = tempPath("ESV.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT,
+        is_present BOOLEAN
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (10, 'Gen', 'Genesis', '#ccccff', 0);
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+    `);
+    db.close();
+
+    expect(readBibleModule(filePath).books).toStrictEqual([
+      {
+        bookNumber: 10,
+        shortName: "Gen",
+        longName: "Genesis",
+        bookColor: "#ccccff",
+      },
+    ]);
+  });
+
+  it("reads books_all when the is_present column is absent", () => {
+    const filePath = tempPath("ESV.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT
+      );
+      CREATE TABLE books_all (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (10, 'Gen', 'Genesis', '#ccccff');
+      INSERT INTO books_all VALUES (10, 'Gen', 'Genesis', '#ccccff');
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+    `);
+    db.close();
+
+    expect(readBibleModule(filePath).books).toStrictEqual([
+      {
+        bookNumber: 10,
+        shortName: "Gen",
+        longName: "Genesis",
+        bookColor: "#ccccff",
+      },
+    ]);
+  });
+
+  it("reads introductions, stories, and morphology tables", () => {
+    const filePath = tempPath("ESV.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      CREATE TABLE introductions (book_number NUMERIC, introduction TEXT);
+      CREATE TABLE stories (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC,
+        order_if_several NUMERIC, title TEXT
+      );
+      CREATE TABLE morphology_indications (
+        indication TEXT, applicable_to TEXT, language TEXT, meaning TEXT
+      );
+      CREATE TABLE morphology_topics (indication TEXT, topic TEXT);
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (10, 'Gen', 'Genesis', '#ccccff');
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+      INSERT INTO introductions VALUES (0, 'Whole Bible'), (10, 'Genesis');
+      INSERT INTO stories VALUES (10, 1, 1, 2, 'Second'), (10, 1, 1, 1, 'First');
+      INSERT INTO morphology_indications VALUES ('V-PAI-3S', '', 'en', 'verb');
+      INSERT INTO morphology_topics VALUES ('V-PAI-3S', 'G5719');
+    `);
+    db.close();
+
+    const module = readBibleModule(filePath);
+    expect(module.introductions).toEqual([
+      { bookNumber: 0, introduction: "Whole Bible" },
+      { bookNumber: 10, introduction: "Genesis" },
+    ]);
+    expect(module.stories.map((story) => story.title)).toEqual([
+      "First",
+      "Second",
+    ]);
+    expect(module.morphologyIndications).toEqual([
+      {
+        indication: "V-PAI-3S",
+        applicableTo: "",
+        language: "en",
+        meaning: "verb",
+      },
+    ]);
+    expect(module.morphologyTopics).toEqual([
+      { indication: "V-PAI-3S", topic: "G5719" },
+    ]);
+  });
+
+  it("reads stories that have no order column", () => {
+    const filePath = tempPath("Orig.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      CREATE TABLE stories (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, title TEXT
+      );
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (10, 'Gen', 'Genesis', '#ccccff');
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+      INSERT INTO stories VALUES (10, 1, 1, 'Heading');
+    `);
+    db.close();
+
+    expect(readBibleModule(filePath).stories).toEqual([
+      {
+        bookNumber: 10,
+        chapter: 1,
+        verse: 1,
+        orderIfSeveral: null,
+        title: "Heading",
+      },
+    ]);
+  });
+
+  it("reads books that have a sorting order and numeric colors", () => {
+    const filePath = tempPath("RSTI.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name NUMERIC, long_name TEXT,
+        book_color NUMERIC, sorting_order NUMERIC
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (470, 1, 'Matthew', 255, 2), (10, 2, 'Genesis', 0, 1);
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+    `);
+    db.close();
+
+    expect(readBibleModule(filePath).books).toEqual([
+      {
+        bookNumber: 10,
+        shortName: "2",
+        longName: "Genesis",
+        bookColor: "0",
+        sortingOrder: 1,
+      },
+      {
+        bookNumber: 470,
+        shortName: "1",
+        longName: "Matthew",
+        bookColor: "255",
+        sortingOrder: 2,
+      },
+    ]);
+  });
+
+  it("reads morphology indications that have no language column", () => {
+    const filePath = tempPath("ESV.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      CREATE TABLE morphology_indications (
+        indication TEXT, applicable_to TEXT, meaning TEXT
+      );
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (10, 'Gen', 'Genesis', '#ccccff');
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+      INSERT INTO morphology_indications VALUES ('V-PAI-3S', '', 'verb');
+    `);
+    db.close();
+
+    const module = readBibleModule(filePath);
+    expect(module.morphologyIndications).toEqual([
+      {
+        indication: "V-PAI-3S",
+        applicableTo: "",
+        language: null,
+        meaning: "verb",
+      },
+    ]);
+    expect(module.morphologyTopics).toEqual([]);
+  });
+
+  it("ignores morphology topics when indications are absent", () => {
+    const filePath = tempPath("ESV.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`
+      CREATE TABLE info (name TEXT, value TEXT);
+      CREATE TABLE books (
+        book_number NUMERIC, short_name TEXT, long_name TEXT, book_color TEXT
+      );
+      CREATE TABLE verses (
+        book_number NUMERIC, chapter NUMERIC, verse NUMERIC, text TEXT
+      );
+      CREATE TABLE morphology_topics (indication TEXT, topic TEXT);
+      INSERT INTO info (name, value) VALUES ('description', 'Test');
+      INSERT INTO books VALUES (10, 'Gen', 'Genesis', '#ccccff');
+      INSERT INTO verses VALUES (10, 1, 1, 'In the beginning');
+      INSERT INTO morphology_topics VALUES ('V-PAI-3S', 'G5719');
+    `);
+    db.close();
+
+    const module = readBibleModule(filePath);
+    expect(module.morphologyIndications).toEqual([]);
+    expect(module.morphologyTopics).toEqual([]);
+  });
+
+  it("closes the database after a successful read", () => {
+    const filePath = createModule("ESV.SQLite3");
+    const close = vi.spyOn(Database.prototype, "close");
+    readBibleModule(filePath);
+    expect(close).toHaveBeenCalled();
+    close.mockRestore();
+  });
+
+  it("throws when a required table is missing", () => {
+    const filePath = tempPath("Broken.SQLite3");
+    const db = new Database(filePath);
+    db.exec(`CREATE TABLE info (name TEXT, value TEXT);`);
+    db.close();
+    expect(() => readBibleModule(filePath)).toThrow(/Missing required table/);
   });
 });

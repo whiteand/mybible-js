@@ -1,33 +1,42 @@
 import { e as v, type ValidatedBy } from "quartet";
 
 const optionalBooleanString = ["true", "false", undefined] as const;
+const optionalString = [v.string, undefined] as const;
 
 const isValidRawInfo = v({
   addSpaceBeforeFootnoteMarker: optionalBooleanString,
-  associatedBundle: [v.string, undefined],
-  associatedTheme: [v.string, undefined],
-  chapterString: [v.string, undefined],
-  chapterStringNt: [v.string, undefined],
-  chapterStringOt: [v.string, undefined],
-  chapterStringPs: [v.string, undefined],
+  articlesLanguage: optionalString,
+  associatedBundle: optionalString,
+  associatedTheme: optionalString,
+  bookListRightToLeft: optionalBooleanString,
+  bookListRightToLeftNt: optionalBooleanString,
+  bookListRightToLeftOt: optionalBooleanString,
+  chapterString: optionalString,
+  chapterStringNt: optionalString,
+  chapterStringOt: optionalString,
+  chapterStringPs: optionalString,
   containsAccents: optionalBooleanString,
-  description: v.string,
-  detailedInfo: [v.string, undefined],
-  historyOfChanges: v.string,
-  htmlStyle: [v.string, undefined],
-  hyperlinkLanguages: ["el/en", undefined],
-  introductionString: [v.string, undefined],
-  language: ["uk", "en", "grc", "ru", "Original"],
+  description: optionalString,
+  detailedInfo: optionalString,
+  digits0To9: optionalString,
+  fontScale: optionalString,
+  historyOfChanges: optionalString,
+  htmlStyle: optionalString,
+  hyperlinkLanguages: optionalString,
+  introductionString: optionalString,
+  language: optionalString,
   localizedBookAbbreviations: optionalBooleanString,
-  origin: [v.string, undefined],
+  morphologyTopicReference: optionalString,
+  origin: optionalString,
+  region: optionalString,
   rightToLeft: optionalBooleanString,
   rightToLeftNt: optionalBooleanString,
   rightToLeftOt: optionalBooleanString,
   russianNumbering: optionalBooleanString,
   strongNumbers: optionalBooleanString,
-  strongNumbersPrefix: ["G", undefined],
+  strongNumbersPrefix: ["G", "H", undefined],
   swapsNonLocalizedWordsInMixedLanguageLine: optionalBooleanString,
-  [v.rest]: v.never,
+  [v.rest]: v.string,
 });
 
 type ReplaceBooleans<T> = {
@@ -40,12 +49,24 @@ export type BibleModuleInfo = ReplaceBooleans<
   ValidatedBy<typeof isValidRawInfo>
 >;
 
+function infoKeyFromName(name: string): string {
+  if (name === "digits0-9") return "digits0To9";
+  return name;
+}
+
+export function bibleInfoKeyFromSqlName(
+  name: string,
+  toCamelCase: (value: string) => string,
+): string {
+  return infoKeyFromName(toCamelCase(name));
+}
+
 export function parseBibleModuleInfo(
   rawInfo: Record<string, string>,
 ): BibleModuleInfo {
   if (!isValidRawInfo(rawInfo)) {
     throw new Error(
-      `Invalid info in ${rawInfo.description}: \n${JSON.stringify(isValidRawInfo.explanations)}`,
+      `Invalid info in ${rawInfo.description ?? "module"}: \n${JSON.stringify(isValidRawInfo.explanations)}`,
     );
   }
   return Object.fromEntries(
