@@ -2,11 +2,8 @@ import { DEFINED_TAGS } from "./tags.ts";
 import type { BibleHtmlNode, BibleHtmlTagName } from "./types.ts";
 
 function getRealTag(tagName: BibleHtmlTagName): string {
-  const definedTag = Object.entries(DEFINED_TAGS).find(
-    (x) => x[1].tagName === tagName,
-  );
-  if (!definedTag)
-    throw new Error("Failed to find defined tag for tag name: " + tagName);
+  const definedTag = Object.entries(DEFINED_TAGS).find((x) => x[1].tagName === tagName);
+  if (!definedTag) throw new Error("Failed to find defined tag for tag name: " + tagName);
   return definedTag[0];
 }
 

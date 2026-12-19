@@ -91,8 +91,8 @@ describe("htmlToPlain", () => {
 
 describe("streamToPlain", () => {
   it("throws when a tag has no plain-text rule", () => {
-    expect(() =>
-      Array.from(streamToPlain([{ action: "leave", tagName: "footnote" }])),
-    ).toThrow("Cannot handle tag: leave:footnote");
+    expect(() => Array.from(streamToPlain([{ action: "leave", tagName: "footnote" }]))).toThrow(
+      "Cannot handle tag: leave:footnote",
+    );
   });
 });

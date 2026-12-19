@@ -130,9 +130,9 @@ The library MUST provide these operations:
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| DICT-T1 | `Strong.dictionary.SQLite3` | Identify as dictionary | DICT-001 |
-| DICT-T2 | Topic `H7225` | Return the article | DICT-003 |
-| DICT-T3 | Word with accents | Compute NF1 and NF2 | DICT-008 |
-| DICT-T4 | Missing `WORDS` | Read succeeds | CORE-008 |
+| ID      | Input                       | Expected behavior      | Requirements |
+| ------- | --------------------------- | ---------------------- | ------------ |
+| DICT-T1 | `Strong.dictionary.SQLite3` | Identify as dictionary | DICT-001     |
+| DICT-T2 | Topic `H7225`               | Return the article     | DICT-003     |
+| DICT-T3 | Word with accents           | Compute NF1 and NF2    | DICT-008     |
+| DICT-T4 | Missing `WORDS`             | Read succeeds          | CORE-008     |

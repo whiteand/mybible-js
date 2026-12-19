@@ -68,9 +68,7 @@ describe("htmlToStream", () => {
   });
 
   it("maps a paragraph break", () => {
-    expect(stream("<pb/>")).toEqual([
-      { action: "self-closed", tagName: "paragraphBreak" },
-    ]);
+    expect(stream("<pb/>")).toEqual([{ action: "self-closed", tagName: "paragraphBreak" }]);
   });
 
   it("maps an inserted word", () => {

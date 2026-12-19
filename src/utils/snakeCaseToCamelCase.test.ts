@@ -21,9 +21,7 @@ describe("snakeCaseToCamelCase", () => {
   });
 
   it("treats a space as a word separator", () => {
-    expect(snakeCaseToCamelCase("history of changes")).toBe(
-      "historyOfChanges",
-    );
+    expect(snakeCaseToCamelCase("history of changes")).toBe("historyOfChanges");
   });
 
   it("treats repeated separators as one break", () => {

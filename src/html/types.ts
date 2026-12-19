@@ -25,9 +25,7 @@ export type BibleHtmlTag = {
   tagName: BibleHtmlTagName;
 };
 
-export type BibleHtmlNode =
-  | { action: "text"; textContent: string }
-  | BibleHtmlTag;
+export type BibleHtmlNode = { action: "text"; textContent: string } | BibleHtmlTag;
 
 export type TagConfig = {
   tagName: BibleHtmlTagName;

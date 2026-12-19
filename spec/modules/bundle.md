@@ -86,8 +86,8 @@ The library MUST provide these operations:
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| BUNDLE-T1 | `Aramaic.bundle.zip` | Identify as bundle | BUNDLE-001 |
-| BUNDLE-T2 | Bundle with two modules | List both modules | BUNDLE-002 |
-| BUNDLE-T3 | National characters in names | Read the UTF-8 names | BUNDLE-003 |
+| ID        | Input                        | Expected behavior    | Requirements |
+| --------- | ---------------------------- | -------------------- | ------------ |
+| BUNDLE-T1 | `Aramaic.bundle.zip`         | Identify as bundle   | BUNDLE-001   |
+| BUNDLE-T2 | Bundle with two modules      | List both modules    | BUNDLE-002   |
+| BUNDLE-T3 | National characters in names | Read the UTF-8 names | BUNDLE-003   |

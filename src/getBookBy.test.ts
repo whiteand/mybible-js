@@ -36,17 +36,12 @@ describe("getBookBy", () => {
   });
 
   it("returns null when no book matches", () => {
-    expect(
-      getBookBy(moduleWith([genesis]), (book) => book.shortName === "Mat"),
-    ).toBeNull();
+    expect(getBookBy(moduleWith([genesis]), (book) => book.shortName === "Mat")).toBeNull();
   });
 
   it("returns the first book that matches", () => {
     expect(
-      getBookBy(
-        moduleWith([genesis, matthew]),
-        (book) => book.bookNumber >= BookNumber.Matthew,
-      ),
+      getBookBy(moduleWith([genesis, matthew]), (book) => book.bookNumber >= BookNumber.Matthew),
     ).toBe(matthew);
   });
 });

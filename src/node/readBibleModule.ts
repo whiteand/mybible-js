@@ -60,10 +60,8 @@ function mapBookRow(row: Record<string, unknown>): BookRow {
     longName: textValue(row.longName),
     bookColor: textValue(row.bookColor),
   };
-  if ("title" in row && row.title !== null && row.title !== undefined) {
-    const title = textValue(row.title);
-    if (title !== "") book.title = title;
-  }
+  const title = textValue(row.title);
+  if (title !== "") book.title = title;
   const sortingOrder = optionalNumber(row.sortingOrder);
   if (sortingOrder !== undefined) book.sortingOrder = sortingOrder;
   if ("isPresent" in row) book.isPresent = isPresentFlag(row.isPresent);
@@ -99,10 +97,9 @@ ORDER BY name ASC;
   `,
   );
   const rawInfo = Object.fromEntries(
-    statement.all().map((row) => [
-      bibleInfoKeyFromSqlName(row.name, snakeCaseToCamelCase),
-      row.value,
-    ]),
+    statement
+      .all()
+      .map((row) => [bibleInfoKeyFromSqlName(row.name, snakeCaseToCamelCase), row.value]),
   );
   return parseBibleModuleInfo(rawInfo);
 }
@@ -137,9 +134,7 @@ ORDER BY bookNumber ASC, chapter ASC, verse ASC, orderIfSeveral ASC;`,
 function readMorphologyIndications(db: Database): MorphologyIndicationRow[] {
   if (!tableExists(db, "morphology_indications")) return [];
   const columns = columnNames(db, "morphology_indications");
-  const languageField = columns.has("language")
-    ? "language"
-    : "NULL AS language";
+  const languageField = columns.has("language") ? "language" : "NULL AS language";
   return db
     .prepare<[], MorphologyIndicationRow>(
       `SELECT indication, applicable_to AS applicableTo, ${languageField}, meaning

@@ -3,10 +3,7 @@ import type { BibleHtmlNode, BibleHtmlTag } from "./types.ts";
 export function skipUntilElementEnd(
   firstNode: BibleHtmlTag,
   it: IteratorObject<BibleHtmlNode, void, unknown>,
-): [
-  elementStream: BibleHtmlNode[],
-  restStream: IteratorObject<BibleHtmlNode, void, unknown>,
-] {
+): [elementStream: BibleHtmlNode[], restStream: IteratorObject<BibleHtmlNode, void, unknown>] {
   const stack = [firstNode.tagName];
   const prefix: BibleHtmlNode[] = [firstNode];
 
@@ -34,10 +31,7 @@ export function skipUntilElementEnd(
 
 export function takeElement(
   nodes: Iterable<BibleHtmlNode>,
-): [
-  prefix: BibleHtmlNode[],
-  suffix: IteratorObject<BibleHtmlNode, void, unknown>,
-] {
+): [prefix: BibleHtmlNode[], suffix: IteratorObject<BibleHtmlNode, void, unknown>] {
   const it = Iterator.from(nodes);
   const firstEntry = it.next();
   if (firstEntry.done) {

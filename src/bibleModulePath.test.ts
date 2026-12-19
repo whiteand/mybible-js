@@ -14,15 +14,11 @@ describe("isBibleModuleFilePath", () => {
   });
 
   it("rejects a commentary module", () => {
-    expect(isBibleModuleFilePath("sources/ESV.commentaries.SQLite3")).toBe(
-      false,
-    );
+    expect(isBibleModuleFilePath("sources/ESV.commentaries.SQLite3")).toBe(false);
   });
 
   it("rejects a dictionary module", () => {
-    expect(isBibleModuleFilePath("sources/Lexicon.dictionary.SQLite3")).toBe(
-      false,
-    );
+    expect(isBibleModuleFilePath("sources/Lexicon.dictionary.SQLite3")).toBe(false);
   });
 
   it.each([
@@ -39,9 +35,7 @@ describe("isBibleModuleFilePath", () => {
   });
 
   it("ignores letter case when rejecting a commentary module", () => {
-    expect(isBibleModuleFilePath("sources/ESV.Commentaries.sqlite3")).toBe(
-      false,
-    );
+    expect(isBibleModuleFilePath("sources/ESV.Commentaries.sqlite3")).toBe(false);
   });
 });
 

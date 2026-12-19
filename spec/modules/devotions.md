@@ -69,7 +69,7 @@ The library MUST provide these operations:
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| DEVO-T1 | `DCF-d.devotions.SQLite3` | Identify as devotions | DEVO-001 |
-| DEVO-T2 | Day 1 | Return the article | DEVO-003 |
+| ID      | Input                     | Expected behavior     | Requirements |
+| ------- | ------------------------- | --------------------- | ------------ |
+| DEVO-T1 | `DCF-d.devotions.SQLite3` | Identify as devotions | DEVO-001     |
+| DEVO-T2 | Day 1                     | Return the article    | DEVO-003     |

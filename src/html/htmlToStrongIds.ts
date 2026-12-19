@@ -7,10 +7,7 @@ function strongDepthDelta(node: BibleHtmlNode): number {
   return 0;
 }
 
-function strongIdFromNode(
-  node: BibleHtmlNode,
-  strongDepth: number,
-): string | null {
+function strongIdFromNode(node: BibleHtmlNode, strongDepth: number): string | null {
   if (node.action !== "text" || strongDepth <= 0) return null;
   const id = node.textContent.trim();
   if (id === "") return null;

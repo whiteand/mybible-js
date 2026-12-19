@@ -16,7 +16,6 @@ export default defineConfig({
         node: resolve(import.meta.dirname, "src/node/index.ts"),
       },
 
-
       formats: ["es"],
     },
   },

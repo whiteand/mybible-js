@@ -36,9 +36,7 @@ describe("getVerse", () => {
   });
 
   it("returns the verse for that book, chapter, and verse", () => {
-    expect(getVerse(moduleWith([genesis11, john11]), BookNumber.John, 1, 1)).toBe(
-      john11,
-    );
+    expect(getVerse(moduleWith([genesis11, john11]), BookNumber.John, 1, 1)).toBe(john11);
   });
 
   it("returns null when the book number differs", () => {

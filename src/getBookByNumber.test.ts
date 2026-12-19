@@ -36,14 +36,10 @@ describe("getBookByNumber", () => {
   });
 
   it("returns null when no book has that number", () => {
-    expect(
-      getBookByNumber(moduleWith([matthew]), BookNumber.Genesis),
-    ).toBeNull();
+    expect(getBookByNumber(moduleWith([matthew]), BookNumber.Genesis)).toBeNull();
   });
 
   it("returns the book with that number", () => {
-    expect(
-      getBookByNumber(moduleWith([genesis, matthew]), BookNumber.Matthew),
-    ).toBe(matthew);
+    expect(getBookByNumber(moduleWith([genesis, matthew]), BookNumber.Matthew)).toBe(matthew);
   });
 });

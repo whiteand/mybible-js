@@ -37,10 +37,7 @@ describe("getStories", () => {
 
   it("returns stories for the verse in order", () => {
     const third: StoryRow = { ...first, orderIfSeveral: 3, title: "Third" };
-    expect(getStories(moduleWith([second, first]), 10, 1, 1)).toEqual([
-      first,
-      second,
-    ]);
+    expect(getStories(moduleWith([second, first]), 10, 1, 1)).toEqual([first, second]);
     expect(getStories(moduleWith([third, first, second]), 10, 1, 1)).toEqual([
       first,
       second,
@@ -70,13 +67,7 @@ describe("getStories", () => {
       orderIfSeveral: null,
       title: "Only",
     };
-    expect(getStories(moduleWith([second, unordered]), 10, 1, 1)).toEqual([
-      unordered,
-      second,
-    ]);
-    expect(getStories(moduleWith([unordered, second]), 10, 1, 1)).toEqual([
-      unordered,
-      second,
-    ]);
+    expect(getStories(moduleWith([second, unordered]), 10, 1, 1)).toEqual([unordered, second]);
+    expect(getStories(moduleWith([unordered, second]), 10, 1, 1)).toEqual([unordered, second]);
   });
 });

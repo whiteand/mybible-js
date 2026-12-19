@@ -85,7 +85,7 @@ The library MUST provide these operations:
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| PLAN-T1 | `AGV-p.plan.SQLite3` | Identify as reading plan | PLAN-001 |
-| PLAN-T2 | Day 1 | Return the day items in order | PLAN-003 |
+| ID      | Input                | Expected behavior             | Requirements |
+| ------- | -------------------- | ----------------------------- | ------------ |
+| PLAN-T1 | `AGV-p.plan.SQLite3` | Identify as reading plan      | PLAN-001     |
+| PLAN-T2 | Day 1                | Return the day items in order | PLAN-003     |

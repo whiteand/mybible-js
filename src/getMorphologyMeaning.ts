@@ -12,11 +12,10 @@ function languageKey(language: string | null | undefined): string {
 function findMeaning(
   rows: MorphologyIndicationRow[],
   indication: string,
-  language: string,
+  language: string | undefined,
 ): string | null {
   const match = rows.find(
-    (row) =>
-      row.indication === indication && languageKey(row.language) === language,
+    (row) => row.indication === indication && languageKey(row.language) === languageKey(language),
   );
   return match?.meaning ?? null;
 }
@@ -27,26 +26,14 @@ export function getMorphologyMeaning(
   options: MorphologyLookupOptions = {},
 ): string | null {
   const rows = bibleModule.morphologyIndications;
-  const languages = [
-    options.lexiconLanguage,
-    options.uiLanguage,
-    "en",
-    "",
-  ].filter((language): language is string => language !== undefined);
-
-  for (const language of languages) {
+  for (const language of [options.lexiconLanguage, options.uiLanguage, "en", ""]) {
+    if (language === undefined) continue;
     const meaning = findMeaning(rows, indication, language);
     if (meaning !== null) return meaning;
   }
   return null;
 }
 
-export function getMorphologyTopic(
-  bibleModule: BibleModule,
-  indication: string,
-): string | null {
-  return (
-    bibleModule.morphologyTopics.find((row) => row.indication === indication)
-      ?.topic ?? null
-  );
+export function getMorphologyTopic(bibleModule: BibleModule, indication: string): string | null {
+  return bibleModule.morphologyTopics.find((row) => row.indication === indication)?.topic ?? null;
 }

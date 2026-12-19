@@ -1,6 +1,10 @@
 {
   "name": "@whiteand/mybible",
   "version": "0.0.9",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/whiteand/mybible-js.git"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -16,10 +20,6 @@
       "types": "./dist/node/index.d.ts"
     }
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/whiteand/mybible-js.git"
-  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -27,16 +27,19 @@
     "badge:coverage": "npm run test:coverage && node ./scripts/coverage-badge.mjs",
     "badge": "npm run badge:fallow && npm run badge:coverage && git add .github/badges && git commit -m 'chore: update badges'",
     "preview": "vite preview",
-    "prepublish": "npm run typecheck && npm run test && npm run build",
+    "prepublish": "npm run lint:full && npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint:fallow": "npx fallow health",
-    "lint": "npm run lint:fallow && npm run test && npm run stryker",
+    "lint:fmt": "oxfmt --check",
+    "lint": "npm run lint:fmt && npm run lint:fallow && npm run typecheck && npm run test",
+    "lint:full": "npm run lint && npm run stryker",
     "test:coverage": "vitest run --coverage",
-    "stryker": "stryker run"
+    "stryker": "stryker run",
+    "fmt": "oxfmt"
   },
-  "peerDependencies": {
-    "better-sqlite3": ">=13.0.0 <14.0.0"
+  "dependencies": {
+    "quartet": "^11.0.4"
   },
   "devDependencies": {
     "@stryker-mutator/api": "^10.1.1",
@@ -45,13 +48,14 @@
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26",
     "@vitest/coverage-v8": "5.0.3",
+    "oxfmt": "^0.83.0",
     "typescript": "6",
     "vite": "^8.3.1",
     "vite-plugin-dts": "^5.1.1",
     "vitest": "^5.0.3"
   },
-  "dependencies": {
-    "quartet": "^11.0.4"
+  "peerDependencies": {
+    "better-sqlite3": ">=13.0.0 <14.0.0"
   },
   "optionalDependencies": {
     "fallow": "^3.30.0"

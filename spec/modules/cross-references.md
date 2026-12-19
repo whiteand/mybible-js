@@ -88,8 +88,8 @@ The library MUST provide these operations:
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| XREF-T1 | `OBX.crossreferences.SQLite3` | Identify as cross references | XREF-001 |
-| XREF-T2 | One verse | Return the stored links | XREF-003 |
-| XREF-T3 | `requires_reverse_processing=true` | Add reverse links | XREF-004 |
+| ID      | Input                              | Expected behavior            | Requirements |
+| ------- | ---------------------------------- | ---------------------------- | ------------ |
+| XREF-T1 | `OBX.crossreferences.SQLite3`      | Identify as cross references | XREF-001     |
+| XREF-T2 | One verse                          | Return the stored links      | XREF-003     |
+| XREF-T3 | `requires_reverse_processing=true` | Add reverse links            | XREF-004     |

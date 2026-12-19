@@ -2,9 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getIntroduction } from "./getIntroduction.ts";
 import type { BibleModule } from "./types.ts";
 
-function moduleWith(
-  introductions: BibleModule["introductions"],
-): BibleModule {
+function moduleWith(introductions: BibleModule["introductions"]): BibleModule {
   return {
     id: "test",
     verses: [],

@@ -51,25 +51,25 @@ Do not add those module files to Git.
 
 ## 7. Current test map
 
-| Requirement | Current tests |
-| --- | --- |
-| CORE-001 | `src/bibleModulePath.test.ts` |
-| CORE-002 | `src/bibleModulePath.test.ts`, `src/node/readBibleModule.test.ts` |
-| CORE-003 | `src/bibleModulePath.test.ts`, `src/node/readBibleModule.test.ts` |
-| CORE-004 | `src/node/readBibleModule.test.ts` |
-| CORE-005 | `src/node/readBibleModule.test.ts` |
-| CORE-006 | `src/node/readBibleModule.test.ts`, `src/bibleModuleInfo.test.ts` |
-| CORE-015 | `src/bookNumber.test.ts` |
-| INFO-002 | `src/bibleModuleInfo.test.ts` |
-| VERSE-001 | `src/html/*.test.ts` |
-| VERSE-002 | `src/html/htmlToStream.test.ts`, `src/html/streamToHtml.test.ts` |
-| VERSE-003 | `src/strongLanguage.test.ts` |
-| BIBLE-001 | `src/bibleModulePath.test.ts` |
-| BIBLE-002 | `src/bibleModuleInfo.test.ts`, `src/node/readBibleModule.test.ts` |
-| BIBLE-003 | `src/getBookBy*.test.ts`, `src/node/readBibleModule.test.ts` |
-| BIBLE-004 | `src/getVerse.test.ts`, `src/getVerseBy.test.ts` |
-| BIBLE-005 | `src/node/readBibleModule.test.ts` |
-| BIBLE-011 | `src/html/*.test.ts` |
+| Requirement | Current tests                                                     |
+| ----------- | ----------------------------------------------------------------- |
+| CORE-001    | `src/bibleModulePath.test.ts`                                     |
+| CORE-002    | `src/bibleModulePath.test.ts`, `src/node/readBibleModule.test.ts` |
+| CORE-003    | `src/bibleModulePath.test.ts`, `src/node/readBibleModule.test.ts` |
+| CORE-004    | `src/node/readBibleModule.test.ts`                                |
+| CORE-005    | `src/node/readBibleModule.test.ts`                                |
+| CORE-006    | `src/node/readBibleModule.test.ts`, `src/bibleModuleInfo.test.ts` |
+| CORE-015    | `src/bookNumber.test.ts`                                          |
+| INFO-002    | `src/bibleModuleInfo.test.ts`                                     |
+| VERSE-001   | `src/html/*.test.ts`                                              |
+| VERSE-002   | `src/html/htmlToStream.test.ts`, `src/html/streamToHtml.test.ts`  |
+| VERSE-003   | `src/strongLanguage.test.ts`                                      |
+| BIBLE-001   | `src/bibleModulePath.test.ts`                                     |
+| BIBLE-002   | `src/bibleModuleInfo.test.ts`, `src/node/readBibleModule.test.ts` |
+| BIBLE-003   | `src/getBookBy*.test.ts`, `src/node/readBibleModule.test.ts`      |
+| BIBLE-004   | `src/getVerse.test.ts`, `src/getVerseBy.test.ts`                  |
+| BIBLE-005   | `src/node/readBibleModule.test.ts`                                |
+| BIBLE-011   | `src/html/*.test.ts`                                              |
 
 Current tests do not cover the other module types.
 

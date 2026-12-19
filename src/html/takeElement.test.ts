@@ -16,9 +16,9 @@ describe("takeElement", () => {
   });
 
   it("throws when the stream starts with text", () => {
-    expect(() =>
-      takeElement([{ action: "text", textContent: "In" }]),
-    ).toThrow("Cannot take element");
+    expect(() => takeElement([{ action: "text", textContent: "In" }])).toThrow(
+      "Cannot take element",
+    );
   });
 
   it("throws when the stream starts with a closing tag", () => {

@@ -10,9 +10,7 @@ export function tableExists(db: Database, tableName: string): boolean {
 }
 
 export function columnNames(db: Database, tableName: string): Set<string> {
-  const rows = db
-    .prepare<[], { name: string }>(`PRAGMA table_info(${tableName})`)
-    .all();
+  const rows = db.prepare<[], { name: string }>(`PRAGMA table_info(${tableName})`).all();
   return new Set(rows.map((row) => row.name));
 }
 
@@ -28,13 +26,12 @@ export function textValue(value: unknown): string {
 }
 
 export function optionalNumber(value: unknown): number | undefined {
-  if (value === null || value === undefined || value === "") return undefined;
+  if (value === null || value === "") return undefined;
   const number = Number(value);
   return Number.isFinite(number) ? number : undefined;
 }
 
 export function isPresentFlag(value: unknown): boolean {
-  if (value === null || value === undefined) return true;
   if (value === false || value === 0 || value === "0" || value === "false") {
     return false;
   }

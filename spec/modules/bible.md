@@ -203,11 +203,11 @@ These operations are requirements. They are not final method names.
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| BIBLE-T1 | `KJV+.SQLite3` | Identify as Bible | BIBLE-001 |
-| BIBLE-T2 | Genesis 1:1 | Return the verse text | BIBLE-004 |
-| BIBLE-T3 | Verses in one chapter | Keep chapter and verse order | BIBLE-005 |
-| BIBLE-T4 | Module with `books_all` | Prefer `books_all` | BIBLE-006 |
-| BIBLE-T5 | Verse with `<S>7225</S>` | Parse the Strong's number | BIBLE-011 |
-| BIBLE-T6 | Missing optional `stories` | Read succeeds | CORE-008 |
+| ID       | Input                      | Expected behavior            | Requirements |
+| -------- | -------------------------- | ---------------------------- | ------------ |
+| BIBLE-T1 | `KJV+.SQLite3`             | Identify as Bible            | BIBLE-001    |
+| BIBLE-T2 | Genesis 1:1                | Return the verse text        | BIBLE-004    |
+| BIBLE-T3 | Verses in one chapter      | Keep chapter and verse order | BIBLE-005    |
+| BIBLE-T4 | Module with `books_all`    | Prefer `books_all`           | BIBLE-006    |
+| BIBLE-T5 | Verse with `<S>7225</S>`   | Parse the Strong's number    | BIBLE-011    |
+| BIBLE-T6 | Missing optional `stories` | Read succeeds                | CORE-008     |

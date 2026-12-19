@@ -7,9 +7,7 @@ describe("htmlToFootnoteMarkers", () => {
   });
 
   it("returns footnote markers in source order", () => {
-    expect(
-      htmlToFootnoteMarkers("дух <f>[1]</f> Божий <f>[2]</f>"),
-    ).toEqual(["[1]", "[2]"]);
+    expect(htmlToFootnoteMarkers("дух <f>[1]</f> Божий <f>[2]</f>")).toEqual(["[1]", "[2]"]);
   });
 
   it("skips an empty footnote marker", () => {
@@ -22,5 +20,9 @@ describe("htmlToFootnoteMarkers", () => {
 
   it("ignores other enter and leave tags", () => {
     expect(htmlToFootnoteMarkers("<e>word</e><f>[1]</f>")).toEqual(["[1]"]);
+  });
+
+  it("ignores a self-closed footnote tag", () => {
+    expect(htmlToFootnoteMarkers("<f>a<f/>b</f>")).toEqual(["ab"]);
   });
 });

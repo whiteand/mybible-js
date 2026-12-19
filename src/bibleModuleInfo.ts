@@ -40,14 +40,10 @@ const isValidRawInfo = v({
 });
 
 type ReplaceBooleans<T> = {
-  [k in keyof T]: T[k] extends "true" | "false" | undefined
-    ? boolean | undefined
-    : T[k];
+  [k in keyof T]: T[k] extends "true" | "false" | undefined ? boolean | undefined : T[k];
 };
 
-export type BibleModuleInfo = ReplaceBooleans<
-  ValidatedBy<typeof isValidRawInfo>
->;
+export type BibleModuleInfo = ReplaceBooleans<ValidatedBy<typeof isValidRawInfo>>;
 
 function infoKeyFromName(name: string): string {
   if (name === "digits0-9") return "digits0To9";
@@ -61,9 +57,7 @@ export function bibleInfoKeyFromSqlName(
   return infoKeyFromName(toCamelCase(name));
 }
 
-export function parseBibleModuleInfo(
-  rawInfo: Record<string, string>,
-): BibleModuleInfo {
+export function parseBibleModuleInfo(rawInfo: Record<string, string>): BibleModuleInfo {
   if (!isValidRawInfo(rawInfo)) {
     throw new Error(
       `Invalid info in ${rawInfo.description ?? "module"}: \n${JSON.stringify(isValidRawInfo.explanations)}`,
@@ -72,9 +66,6 @@ export function parseBibleModuleInfo(
   return Object.fromEntries(
     Object.entries(rawInfo)
       .toSorted((a, b) => a[0].localeCompare(b[0]))
-      .map((x) => [
-        x[0],
-        x[1] === "true" ? true : x[1] === "false" ? false : x[1],
-      ]),
+      .map((x) => [x[0], x[1] === "true" ? true : x[1] === "false" ? false : x[1]]),
   ) as BibleModuleInfo;
 }

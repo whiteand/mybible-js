@@ -36,9 +36,7 @@ describe("getBookByLongName", () => {
   });
 
   it("returns the book with that long name", () => {
-    expect(
-      getBookByLongName(moduleWith([genesis, matthew]), "Matthew"),
-    ).toBe(matthew);
+    expect(getBookByLongName(moduleWith([genesis, matthew]), "Matthew")).toBe(matthew);
   });
 
   it("does not match a partial long name", () => {

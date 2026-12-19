@@ -1,10 +1,14 @@
 import { htmlToStream } from "./htmlToStream.ts";
-import type { BibleHtmlNode } from "./types.ts";
+import type { BibleHtmlNode, BibleHtmlTag } from "./types.ts";
 
-function footnoteDepthDelta(node: BibleHtmlNode): number {
-  if (node.action === "enter" && node.tagName === "footnote") return 1;
-  if (node.action === "leave" && node.tagName === "footnote") return -1;
-  return 0;
+function isEnterOrLeave(node: BibleHtmlNode): node is BibleHtmlTag & { action: "enter" | "leave" } {
+  return node.action === "enter" || node.action === "leave";
+}
+
+function isFootnoteEnterOrLeave(
+  node: BibleHtmlNode,
+): node is BibleHtmlTag & { action: "enter" | "leave" } {
+  return isEnterOrLeave(node) && node.tagName === "footnote";
 }
 
 function pushMarker(markers: string[], current: string): void {
@@ -17,14 +21,19 @@ export function htmlToFootnoteMarkers(textHtml: string): string[] {
   let footnoteDepth = 0;
   let current = "";
   for (const node of htmlToStream(textHtml)) {
-    const delta = footnoteDepthDelta(node);
-    footnoteDepth += delta;
-    if (delta < 0 && footnoteDepth === 0) {
-      pushMarker(markers, current);
-      current = "";
+    if (!isFootnoteEnterOrLeave(node)) {
+      if (node.action === "text" && footnoteDepth > 0) current += node.textContent;
       continue;
     }
-    if (node.action === "text" && footnoteDepth > 0) current += node.textContent;
+    if (node.action === "enter") {
+      footnoteDepth += 1;
+      continue;
+    }
+    footnoteDepth -= 1;
+    if (footnoteDepth === 0) {
+      pushMarker(markers, current);
+      current = "";
+    }
   }
   return markers;
 }

@@ -52,15 +52,11 @@ class Tokenizer {
       throw new Error(`Failed to parse:\n${JSON.stringify(this.text)}`);
     }
 
-    throw new Error(
-      `Failed to element: ${unknownTagNameMatch[1].toUpperCase()}`,
-    );
+    throw new Error(`Failed to element: ${unknownTagNameMatch[1].toUpperCase()}`);
   }
 }
 
-export function* htmlToStream(
-  textHtml: string,
-): Generator<BibleHtmlNode, void, unknown> {
+export function* htmlToStream(textHtml: string): Generator<BibleHtmlNode, void, unknown> {
   const tokenizer = new Tokenizer(textHtml);
   let token: BibleHtmlNode | null = null;
   while ((token = tokenizer.nextToken())) {

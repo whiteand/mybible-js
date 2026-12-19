@@ -70,9 +70,7 @@ function createModule(fileName: string): string {
       text TEXT
     );
   `);
-  const insertInfo = db.prepare(
-    "INSERT INTO info (name, value) VALUES (?, ?)",
-  );
+  const insertInfo = db.prepare("INSERT INTO info (name, value) VALUES (?, ?)");
   insertInfo.run("language", "en");
   insertInfo.run("description", "Test module");
   insertInfo.run("history_of_changes", "Initial");
@@ -330,10 +328,7 @@ describe("readBibleModule", () => {
       { bookNumber: 0, introduction: "Whole Bible" },
       { bookNumber: 10, introduction: "Genesis" },
     ]);
-    expect(module.stories.map((story) => story.title)).toEqual([
-      "First",
-      "Second",
-    ]);
+    expect(module.stories.map((story) => story.title)).toEqual(["First", "Second"]);
     expect(module.morphologyIndications).toEqual([
       {
         indication: "V-PAI-3S",
@@ -342,9 +337,7 @@ describe("readBibleModule", () => {
         meaning: "verb",
       },
     ]);
-    expect(module.morphologyTopics).toEqual([
-      { indication: "V-PAI-3S", topic: "G5719" },
-    ]);
+    expect(module.morphologyTopics).toEqual([{ indication: "V-PAI-3S", topic: "G5719" }]);
   });
 
   it("reads stories that have no order column", () => {

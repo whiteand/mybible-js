@@ -44,16 +44,16 @@ This document does not freeze method names.
 
 ## 3. Specialized implementations
 
-| Module type | Reader data |
-| --- | --- |
-| Bible | info, books, verses, optional tables |
-| Dictionary | info, topics, optional lookup tables |
-| Subheadings | info, subheadings |
-| Cross references | info, cross references |
-| Commentaries | info, articles, optional books |
-| Reading plan | info, plan items |
-| Devotions | info, daily articles |
-| Bundle | ZIP entries and contained modules |
+| Module type      | Reader data                          |
+| ---------------- | ------------------------------------ |
+| Bible            | info, books, verses, optional tables |
+| Dictionary       | info, topics, optional lookup tables |
+| Subheadings      | info, subheadings                    |
+| Cross references | info, cross references               |
+| Commentaries     | info, articles, optional books       |
+| Reading plan     | info, plan items                     |
+| Devotions        | info, daily articles                 |
+| Bundle           | ZIP entries and contained modules    |
 
 ## 4. Database access
 

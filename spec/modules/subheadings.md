@@ -89,8 +89,8 @@ The library MUST provide these operations:
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| SUBH-T1 | `KJV-s.subheadings.SQLite3` | Identify as subheadings | SUBH-001 |
-| SUBH-T2 | Book 480, chapter 3, verse 5 | Return the subheadings | SUBH-003 |
-| SUBH-T3 | Text with `<x>480 3:5</x>` | Parse the target | SUBH-004 |
+| ID      | Input                        | Expected behavior       | Requirements |
+| ------- | ---------------------------- | ----------------------- | ------------ |
+| SUBH-T1 | `KJV-s.subheadings.SQLite3`  | Identify as subheadings | SUBH-001     |
+| SUBH-T2 | Book 480, chapter 3, verse 5 | Return the subheadings  | SUBH-003     |
+| SUBH-T3 | Text with `<x>480 3:5</x>`   | Parse the target        | SUBH-004     |

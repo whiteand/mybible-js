@@ -38,9 +38,7 @@ describe("sqliteSchema", () => {
 
   it("throws when a required table is absent", () => {
     const db = openTempDb();
-    expect(() => requireTable(db, "verses")).toThrow(
-      "Missing required table: verses",
-    );
+    expect(() => requireTable(db, "verses")).toThrow("Missing required table: verses");
     db.close();
   });
 

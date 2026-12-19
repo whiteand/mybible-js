@@ -9,7 +9,6 @@ export function getVerse(
 ): VerseRow | null {
   return getVerseBy(
     bibleModule,
-    (v) =>
-      v.bookNumber === bookNumber && v.chapter === chapter && v.verse === verse,
+    (v) => v.bookNumber === bookNumber && v.chapter === chapter && v.verse === verse,
   );
 }

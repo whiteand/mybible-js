@@ -9,9 +9,7 @@ export function getStories(
   return bibleModule.stories
     .filter(
       (story) =>
-        story.bookNumber === bookNumber &&
-        story.chapter === chapter &&
-        story.verse === verse,
+        story.bookNumber === bookNumber && story.chapter === chapter && story.verse === verse,
     )
     .toSorted((a, b) => (a.orderIfSeveral ?? 0) - (b.orderIfSeveral ?? 0));
 }

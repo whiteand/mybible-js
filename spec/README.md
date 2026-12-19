@@ -1,4 +1,3 @@
-
 # MyBible Library — Specification and Documentation Strategy
 
 ## 1. Purpose
@@ -541,12 +540,14 @@ module types.
 ## Consequences
 
 Positive:
+
 - Consistent module discovery API.
 - Shared lifecycle management.
 - Specialized module functionality.
 - Easier extension with new module types.
 
 Negative:
+
 - Additional abstraction complexity.
 - Some module operations cannot be represented
   by the common interface.

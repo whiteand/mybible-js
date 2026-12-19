@@ -114,11 +114,11 @@ The lookup database contains these objects:
 
 `matching_type` values:
 
-| Parameter value | matching_type |
-| --- | --- |
-| `normalized form 1` | 1 |
-| `normalized form 2` | 2 |
-| `exact` | 3 |
+| Parameter value     | matching_type |
+| ------------------- | ------------- |
+| `normalized form 1` | 1             |
+| `normalized form 2` | 2             |
+| `exact`             | 3             |
 
 The default `matching_type` is 2.
 

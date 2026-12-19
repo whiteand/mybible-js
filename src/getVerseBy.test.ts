@@ -36,17 +36,12 @@ describe("getVerseBy", () => {
   });
 
   it("returns null when no verse matches", () => {
-    expect(
-      getVerseBy(moduleWith([john11]), (verse) => verse.chapter === 2),
-    ).toBeNull();
+    expect(getVerseBy(moduleWith([john11]), (verse) => verse.chapter === 2)).toBeNull();
   });
 
   it("returns the first verse that matches", () => {
     expect(
-      getVerseBy(
-        moduleWith([john11, john12]),
-        (verse) => verse.bookNumber === BookNumber.John,
-      ),
+      getVerseBy(moduleWith([john11, john12]), (verse) => verse.bookNumber === BookNumber.John),
     ).toBe(john11);
   });
 });

@@ -98,8 +98,8 @@ The library MUST provide these operations:
 
 ## 10. Test cases
 
-| ID | Input | Expected behavior | Requirements |
-| --- | --- | --- | --- |
-| COMM-T1 | `RCAS.commentaries.SQLite3` | Identify as commentaries | COMM-001 |
-| COMM-T2 | Genesis 1:1 | Return covering articles | COMM-003 |
-| COMM-T3 | Footnote marker `[1]` | Return the matching footnote | COMM-004 |
+| ID      | Input                       | Expected behavior            | Requirements |
+| ------- | --------------------------- | ---------------------------- | ------------ |
+| COMM-T1 | `RCAS.commentaries.SQLite3` | Identify as commentaries     | COMM-001     |
+| COMM-T2 | Genesis 1:1                 | Return covering articles     | COMM-003     |
+| COMM-T3 | Footnote marker `[1]`       | Return the matching footnote | COMM-004     |

@@ -10,19 +10,19 @@ This dialect is not the HTML content dialect.
 
 ## 2. Tags
 
-| Tag | Meaning |
-| --- | --- |
-| `<S>…</S>` | One Strong's number, 1 to 4 digits, with no `H` or `G` prefix |
-| `<m> …</m>` | Morphology for the preceding Strong's number |
-| `<i>…</i>` | Inserted words that are not in the manuscript |
-| `<J> … </J>` | Words of Jesus |
-| `<n> … </n>` | A note added to the Bible text |
-| `<e> … </e>` | Emphasized text |
-| `<t> … </t>` | Indented text that starts on a new line |
-| `<br/>` | Line break |
-| `<pb/>` | Paragraph break |
-| `<f> ... </f>` | Footnote marker |
-| `<h> … </h>` | Subheading inside a verse |
+| Tag            | Meaning                                                       |
+| -------------- | ------------------------------------------------------------- |
+| `<S>…</S>`     | One Strong's number, 1 to 4 digits, with no `H` or `G` prefix |
+| `<m> …</m>`    | Morphology for the preceding Strong's number                  |
+| `<i>…</i>`     | Inserted words that are not in the manuscript                 |
+| `<J> … </J>`   | Words of Jesus                                                |
+| `<n> … </n>`   | A note added to the Bible text                                |
+| `<e> … </e>`   | Emphasized text                                               |
+| `<t> … </t>`   | Indented text that starts on a new line                       |
+| `<br/>`        | Line break                                                    |
+| `<pb/>`        | Paragraph break                                               |
+| `<f> ... </f>` | Footnote marker                                               |
+| `<h> … </h>`   | Subheading inside a verse                                     |
 
 The Strong's language comes from the book.
 

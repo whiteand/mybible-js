@@ -5,8 +5,6 @@ export function getIntroduction(
   bookNumber: number,
 ): IntroductionRow | null {
   return (
-    bibleModule.introductions.find(
-      (introduction) => introduction.bookNumber === bookNumber,
-    ) ?? null
+    bibleModule.introductions.find((introduction) => introduction.bookNumber === bookNumber) ?? null
   );
 }

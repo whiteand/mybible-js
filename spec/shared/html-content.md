@@ -30,14 +30,14 @@ HTML content MAY use `<font color>` with an index from 0 to 5.
 
 The same colors MAY use these keywords:
 
-| Index | Keyword |
-| --- | --- |
-| 0 | `%COLOR_TEXT%` |
-| 1 | `%COLOR_RED%` |
-| 2 | `%COLOR_GREEN%` |
-| 3 | `%COLOR_BLUE%` |
-| 4 | `%COLOR_PURPLE%` |
-| 5 | `%COLOR_GREY%` |
+| Index | Keyword          |
+| ----- | ---------------- |
+| 0     | `%COLOR_TEXT%`   |
+| 1     | `%COLOR_RED%`    |
+| 2     | `%COLOR_GREEN%`  |
+| 3     | `%COLOR_BLUE%`   |
+| 4     | `%COLOR_PURPLE%` |
+| 5     | `%COLOR_GREY%`   |
 
 ## 5. Hyperlinks
 

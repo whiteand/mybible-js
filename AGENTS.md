@@ -1,4 +1,5 @@
 <!-- fallow:agent-install v1 authored sha256=770133bbbc5e745c5b852acb327f7190f83f309ce98f302e9c220cb194532117 -->
+
 # AGENTS.md
 
 `@whiteand/mybible` reads [MyBible](https://mybible.zone) bible modules (`.SQLite3`) and the small HTML dialect used in verse text. It is not an app. Published API is `src/index.ts`, `src/html/index.ts` (`@whiteand/mybible/html`), and `src/node/index.ts` (`@whiteand/mybible/node`), built to `dist/` as ESM plus declarations.
@@ -16,7 +17,6 @@
 - `src/types.ts`, `src/utils/` — internal. `utils/` is not part of the package API.
 - `sources/` — local `.SQLite3` files. Gitignored. Tests must not read it.
 
-
 SQLite columns are `snake_case`. Map them to `camelCase` in SQL aliases or `snakeCaseToCamelCase`. Schema the reader expects: `info(name, value)`, `books` or `books_all`, `verses(book_number, chapter, verse, text)`, and optional `introductions`, `stories`, `morphology_indications`, and `morphology_topics`.
 
 Verse HTML uses the short tags in `DEFINED_TAGS` (`E`, `F`, `S`, `M`, `N`, `PB`, `I`, `T`, `J`, `SMALL`, `BR`, `H`). Unknown tags throw. `htmlToPlain` drops footnote, Strong's, morphology, and note contents. `htmlToStream` and `streamToHtml` are inverses.
@@ -33,9 +33,11 @@ Package manager is [nub](https://github.com/nubjs/nub) (`packageManager` in `pac
 - Coverage: `nub run test:coverage`
 - Build: `nub run build` (Vite library build, ESM, `vite-plugin-dts`)
 - Mutation tests: `nub run stryker`
+- Format: `nub run fmt` (`oxfmt`)
+- Format check: `nub run lint:fmt` (`oxfmt --check`)
 - `prepublish` runs typecheck, test, then build
 
-There is no ESLint or Prettier script. Typecheck and tests are the checks.
+There is no ESLint script. Typecheck, tests, and `lint:fmt` are the checks.
 
 ## Working on the code
 
@@ -61,6 +63,7 @@ Do not edit `dist/`, `coverage/`, `reports/`, `.stryker-tmp/`, or `sources/`.
 Before a commit or a PR, follow the local gate and task map below. Use `fallow` with `--format json --quiet` and parse stdout as JSON.
 
 <!-- generated:task-matrix:start -->
+
 | When the agent is about to...                                     | Run                                                                                                                                                     |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | delete an "unused" export or file                                 | `fallow dead-code --trace <file>:<export>`                                                                                                              |
@@ -78,9 +81,11 @@ Before a commit or a PR, follow the local gate and task map below. Use `fallow` 
 | surface security candidates                                       | `fallow security`                                                                                                                                       |
 | understand a finding                                              | `fallow explain <issue-type>`                                                                                                                           |
 | scope a monorepo                                                  | `--workspace <glob> / --changed-workspaces <ref>` (global flags, prefix any command)                                                                    |
+
 <!-- generated:task-matrix:end -->
 
 <!-- fallow:setup-hooks:start -->
+
 ## Fallow local gate
 
 Before any `git commit` or `git push`, run `fallow audit --format json --quiet --explain --gate-marker agent`. If the verdict is `fail`, fix the reported findings before retrying. Treat JSON runtime errors like `{ "error": true, ... }` as non-blocking.
@@ -108,4 +113,5 @@ For non-skill agents, treat the task map below as the local onboarding source: r
 | surface security candidates                                       | `fallow security`                                                                                                                                       |
 | understand a finding                                              | `fallow explain <issue-type>`                                                                                                                           |
 | scope a monorepo                                                  | `--workspace <glob> / --changed-workspaces <ref>` (global flags, prefix any command)                                                                    |
+
 <!-- fallow:setup-hooks:end -->

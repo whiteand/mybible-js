@@ -24,9 +24,7 @@ const PLAIN_ACTION_DICT: Partial<
   "leave:subheading": "*",
 };
 
-function* actionToPlain(
-  action: BibleHtmlTag,
-): Generator<string, void, unknown> {
+function* actionToPlain(action: BibleHtmlTag): Generator<string, void, unknown> {
   const key: `${BibleHtmlTag["action"]}:${BibleHtmlTag["tagName"]}` = `${action.action}:${action.tagName}`;
   const stringOrNull = PLAIN_ACTION_DICT[key];
   if (stringOrNull === undefined) {
@@ -36,11 +34,8 @@ function* actionToPlain(
   yield stringOrNull;
 }
 
-export function* streamToPlain(
-  nodes: Iterable<BibleHtmlNode>,
-): Generator<string, void, unknown> {
-  let nodesIt: IteratorObject<BibleHtmlNode, void, unknown> =
-    Iterator.from(nodes);
+export function* streamToPlain(nodes: Iterable<BibleHtmlNode>): Generator<string, void, unknown> {
+  let nodesIt: IteratorObject<BibleHtmlNode, void, unknown> = Iterator.from(nodes);
 
   while (true) {
     const entry = nodesIt.next();
@@ -61,8 +56,6 @@ export function* streamToPlain(
   }
 }
 
-export function htmlToPlain(
-  textHtml: string,
-): Generator<string, void, unknown> {
+export function htmlToPlain(textHtml: string): Generator<string, void, unknown> {
   return streamToPlain(htmlToStream(textHtml));
 }

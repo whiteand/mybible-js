@@ -26,16 +26,16 @@ A module abbreviation MAY contain national characters.
 
 The file suffix identifies the module type.
 
-| Module type | Suffix | Example |
-| --- | --- | --- |
-| Bible | none | `KJV+.SQLite3` |
-| Dictionary | `.dictionary` | `Strong.dictionary.SQLite3` |
-| Subheadings | `.subheadings` | `KJV-s.subheadings.SQLite3` |
+| Module type      | Suffix             | Example                       |
+| ---------------- | ------------------ | ----------------------------- |
+| Bible            | none               | `KJV+.SQLite3`                |
+| Dictionary       | `.dictionary`      | `Strong.dictionary.SQLite3`   |
+| Subheadings      | `.subheadings`     | `KJV-s.subheadings.SQLite3`   |
 | Cross references | `.crossreferences` | `OBX.crossreferences.SQLite3` |
-| Commentaries | `.commentaries` | `RCAS.commentaries.SQLite3` |
-| Reading plan | `.plan` | `AGV-p.plan.SQLite3` |
-| Devotions | `.devotions` | `DCF-d.devotions.SQLite3` |
-| Bundle | `.bundle` | `Aramaic.bundle.zip` |
+| Commentaries     | `.commentaries`    | `RCAS.commentaries.SQLite3`   |
+| Reading plan     | `.plan`            | `AGV-p.plan.SQLite3`          |
+| Devotions        | `.devotions`       | `DCF-d.devotions.SQLite3`     |
+| Bundle           | `.bundle`          | `Aramaic.bundle.zip`          |
 
 ## 3. Module types
 

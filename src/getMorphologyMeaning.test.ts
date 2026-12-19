@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  getMorphologyMeaning,
-  getMorphologyTopic,
-} from "./getMorphologyMeaning.ts";
+import { getMorphologyMeaning, getMorphologyTopic } from "./getMorphologyMeaning.ts";
 import type { BibleModule } from "./types.ts";
 
 function moduleWith(
@@ -61,9 +58,7 @@ describe("getMorphologyMeaning", () => {
   });
 
   it("falls back to English and then to an unspecified language", () => {
-    expect(getMorphologyMeaning(moduleWith(rows), "V-PAI-3S")).toBe(
-      "en-meaning",
-    );
+    expect(getMorphologyMeaning(moduleWith(rows), "V-PAI-3S")).toBe("en-meaning");
     expect(
       getMorphologyMeaning(
         moduleWith([

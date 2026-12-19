@@ -1,8 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const summary = JSON.parse(
-  readFileSync("coverage/coverage-summary.json", "utf8"),
-);
+const summary = JSON.parse(readFileSync("coverage/coverage-summary.json", "utf8"));
 const pct = summary.total?.lines?.pct;
 if (typeof pct !== "number") {
   throw new Error("coverage/coverage-summary.json has no total.lines.pct");
@@ -10,7 +8,15 @@ if (typeof pct !== "number") {
 
 const value = `${Math.round(pct)}%`;
 const color =
-  pct >= 90 ? "#4c1" : pct >= 80 ? "#97ca00" : pct >= 70 ? "#dfb317" : pct >= 60 ? "#fe7d37" : "#e05d44";
+  pct >= 90
+    ? "#4c1"
+    : pct >= 80
+      ? "#97ca00"
+      : pct >= 70
+        ? "#dfb317"
+        : pct >= 60
+          ? "#fe7d37"
+          : "#e05d44";
 
 const label = "coverage";
 const labelWidth = textWidth(label) + 10;
